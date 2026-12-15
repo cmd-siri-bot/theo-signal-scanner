@@ -56,6 +56,16 @@ LOCATION_POINTS = {"CA": 10, "US": 5}
 CATEGORY_POINTS = {"quant-ph": 15, "hep-th": 15, "math-ph": 15, "math.CO": 10}
 ROLE_POINTS = {"likely PI": 15, "likely postdoc": 8, "unclear": 0}
 
+CARDS = 20
+CARDS_PER_ACCOUNT = 4  # so one strong account can't fill the list
+
+# Papers whose main arXiv category is applied or experimental. They reach us through a
+# cross-listing (ship hulls under math-ph, for example) and are not used to pick people.
+APPLIED_CATEGORIES = ("physics.", "q-bio.", "q-fin.", "econ.", "eess.", "cond-mat.soft", "cond-mat.mtrl-sci",
+                      "cs.CE", "cs.AR", "cs.LG", "stat.ML", "nucl-ex", "hep-ex", "astro-ph.SR")
+# Single papers left out after reading the people cards, with the reason.
+OFF_TOPIC_PAPERS = {"2610.12870": "ship hull engineering, filed by its authors under math.AP"}
+
 MAX_AUTHORS = 15  # papers with more are treated as large collaborations
 
 # Only these OpenAlex types count as research. "other" is left out because it

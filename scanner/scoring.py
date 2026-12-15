@@ -71,6 +71,11 @@ def score_accounts(targets: list, entries: list, funding: dict, routes: list) ->
     return accounts
 
 
+def on_topic(paper: dict) -> bool:
+    return (paper["arxiv_id"] not in config.OFF_TOPIC_PAPERS
+            and not paper["primary_category"].startswith(config.APPLIED_CATEGORIES))
+
+
 def same_name(name: str) -> frozenset:
     """Ignore initials, so "Jesse D Thaler" matches "Jesse Thaler"."""
     return frozenset(word for word in normalize(name).split() if len(word) > 1)
@@ -177,6 +182,17 @@ def score_people(people: list, accounts: list, coauthors: dict, triggers: list) 
         }
         person["person_score"] = round(sum(p or 0 for p in person["points"].values()), 1)
     return sorted(people, key=lambda p: (not p["why_now"], -p["person_score"], p["name"]))
+
+
+def choose_cards(ranked: list) -> list[dict]:
+    """The highest-ranked people, with a limit per account."""
+    taken, chosen = Counter(), []
+    for rank, person in enumerate(ranked, start=1):
+        person["overall_rank"] = rank
+        if len(chosen) < config.CARDS and taken[person["institution"]] < config.CARDS_PER_ACCOUNT:
+            taken[person["institution"]] += 1
+            chosen.append(person)
+    return chosen
 
 
 def choose_discovery(ranked: list, skip: list, places: dict, size: int = 15) -> list[dict]:

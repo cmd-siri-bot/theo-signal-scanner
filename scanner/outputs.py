@@ -11,10 +11,9 @@ from openpyxl.utils import get_column_letter
 from scanner import config
 from scanner.institutions import normalize
 from scanner.market_map import ALL_SUBFIELDS
-from scanner.scoring import CONFERENCE, choose_discovery, counts_for_score, total_row
+from scanner.scoring import CONFERENCE, choose_cards, choose_discovery, counts_for_score, total_row
 
 PERIMETER = "Perimeter Institute for Theoretical Physics"
-CARDS = 20
 AUTHOR_PAGE = "https://openalex.org/"
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")  # Excel rejects these
 
@@ -93,6 +92,9 @@ def person_notes(person: dict) -> str:
         notes.append(f"Joined {len(person['author_ids'])} OpenAlex profiles with this name and institution")
     if len(person["institutions"]) > 1:
         notes.append("Also at " + "; ".join(sorted(person["institutions"] - {person["institution"]})))
+    if person["mentions_ai"] and not person["paper"]["mentions_ai_or_formal"]:
+        other = max((p for p in person["papers"] if p["mentions_ai_or_formal"]), key=lambda p: p["submitted"])
+        notes.append(f"AI points come from another paper: {other['title']} {other['url']}")
     if person["role"] == "unclear":
         notes.append("Role is unclear from publication history")
     if not person["warm_route"]:
@@ -114,13 +116,14 @@ def route_text(route: dict | None) -> str:
     return f"{route['fp_person']}, via \"{route['title']}\" ({route['date'][:4]}) {route['url']}" if route else ""
 
 
-def card_rows(ranked: list) -> list[dict]:
+def card_rows(cards: list) -> list[dict]:
     rows = []
-    for rank, p in enumerate(ranked[:CARDS], start=1):
+    for rank, p in enumerate(cards, start=1):
         paper = p["paper"]
         rows.append({
-            "rank": rank, "name": p["name"], "institution": seat(p), "account": p["institution"],
+            "rank": rank, "overall_rank": p["overall_rank"], "name": p["name"], "institution": seat(p), "account": p["institution"],
             "institutions_on_papers": "; ".join(p["places"]), "likely_role_estimate": p["role"],
+            "works_count": p["works_count"], "first_year_seen": p["first_year"],
             "subfield": paper["scored_category"], "paper_title": paper["title"], "arxiv_link": paper["url"],
             "paper_date": paper["submitted"], "hook": paper["hook"], "theo_fit": paper["theo_fit"],
             "theo_fit_reason": paper["theo_fit_reason"], "warm_route": route_text(p["warm_route"]),
@@ -291,6 +294,7 @@ def build(targets, accounts, entries, funding, recent, ranked, routes) -> dict:
             next(e for e in entries if e["institution"] == PERIMETER and e["scored"]), ranked, feed, routes,
             funding["coverage"][PERIMETER])
     tabs["trigger_feed"] = feed
-    tabs["people_cards"] = card_rows(ranked)
-    tabs["discovery_list"] = discovery_rows(choose_discovery(ranked, ranked[:CARDS], places), places)
+    cards = choose_cards(ranked)
+    tabs["people_cards"] = card_rows(cards)
+    tabs["discovery_list"] = discovery_rows(choose_discovery(ranked, cards, places), places)
     return {name: (list(dict.fromkeys(c for r in rows for c in r)) or ["notes"], rows) for name, rows in tabs.items()}

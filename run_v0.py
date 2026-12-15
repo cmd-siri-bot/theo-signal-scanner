@@ -67,7 +67,9 @@ def run(client, targets_wanted: list | None, windows, hook_limit: int | None) ->
     for a in accounts:
         print(f"  {a['rank']}. {a['institution']}: {a['account_score']} "
               f"({a['raw_points']} of {a['points_available']} points)")
-    people = scoring.gather_people(pool, rows)
+    on_topic = [p for p in pool if scoring.on_topic(p)]
+    print(f"People: chosen from {len(on_topic)} papers; {len(pool) - len(on_topic)} applied papers left out")
+    people = scoring.gather_people(on_topic, rows)
     scoring.add_history(client, people, windows)
     ranked = scoring.score_people(people, accounts, coauthors, funding["triggers"])
     tabs = outputs.build(chosen, accounts, entries, funding, papers.only_at(recent["papers"], names), ranked,

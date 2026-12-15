@@ -98,10 +98,22 @@ class PeopleTest(unittest.TestCase):
         meeting = grant(why_now=True, title="Conference: Knots")
         self.assertEqual(ranked_people(items, triggers=[meeting])[0]["name"], "Ann Bee")
 
+    def test_applied_papers_are_left_out(self):
+        for category, want in (("physics.flu-dyn", False), ("cs.CE", False), ("math.CO", True), ("cs.CC", True),
+                               ("math-ph", True), ("gr-qc", True)):
+            self.assertIs(scoring.on_topic({"arxiv_id": "1", "primary_category": category}), want, category)
+        self.assertFalse(scoring.on_topic({"arxiv_id": "2610.12870", "primary_category": "math.AP"}))
+
     def test_likely_role(self):
         for year, works, want in ((2016, 30, "likely PI"), (2016, 29, "unclear"), (2017, 99, "likely postdoc"),
                                   (2023, 1, "likely postdoc"), (2024, 5, "unclear"), (None, 0, "unclear")):
             self.assertEqual(scoring.likely_role(year, works, 2026), want, year)
+
+    def test_cards_are_limited_per_account(self):
+        items = [paper(i, (f"I{i}", f"Ann B{i}x", "A"), heavy=3) for i in range(6)] + [paper(9, ("I9", "Cy Dee", "B"), heavy=0)]
+        ranked = ranked_people(items, [{"institution": "A", "account_score": 50.0}, {"institution": "B", "account_score": 1.0}])
+        cards = scoring.choose_cards(ranked)
+        self.assertEqual([(p["institution"], p["overall_rank"]) for p in cards], [("A", 1), ("A", 2), ("A", 3), ("A", 4), ("B", 7)])
 
     def test_discovery_spreads_people_and_skips_the_cards(self):
         items = [paper(i, (f"I{i}", f"Ann B{i}x", "A"), category=c)
@@ -113,6 +125,10 @@ class PeopleTest(unittest.TestCase):
 
 
 class OutputTest(unittest.TestCase):
+    def test_ai_points_from_another_paper_are_explained(self):
+        items = [paper(1, ("I1", "Ann Bee", "A"), heavy=3), paper(2, ("I1", "Ann Bee", "A"), heavy=1, ai=True)]
+        self.assertIn("AI points come from another paper: Paper 2", outputs.person_notes(ranked_people(items)[0]))
+
     def test_shared_institute_is_explained(self):
         mit = "Massachusetts Institute of Technology (IAIFI)"
         unit = next(iter(config.SHOWN_UNITS[mit].values()))

@@ -174,6 +174,29 @@ Built on 2026-12-16 for Perimeter, MIT and KITP, from the 237 hook papers that h
 - **"Most active groups" uses OpenAlex topics,** because the data has no group membership.
 - **Papers used:** `--hooks N` sets how many. Without it, a run uses the latest 7 days and sends any new papers to Claude.
 
+### Found in step 9: all 25 institutions
+
+Run on 2026-12-16 with the 1,000 saved hook papers. It made no Claude calls.
+
+| Rank | Account | Score | Rank by raw points |
+| --- | --- | --- | --- |
+| 1 | SLAC | 68.5 | 3 |
+| 2 | Stanford | 64.4 | 1 |
+| 3 | Waterloo | 64.3 | 6 |
+| 4 | McGill | 62.0 | 8 |
+| 5 | Los Alamos | 61.7 | 9 |
+| 10 | Perimeter | 56.1 | 14 |
+| 16 | MIT | 49.9 | 7 |
+
+- **SLAC's first place is not a sales signal.** It has the highest AI share (21.5%), and its counts include experimental particle physics and optics. Its missing grant data is also rescaled away.
+- **Rescaling favors accounts with no grant data.** Eight of the top 11 have none. A gap is treated as if the account would have done as well on grants as on everything else.
+- **Stanford is the most robust leader:** 1st on raw points, 2nd rescaled, and 3rd if grants are ignored for everyone.
+- **People cards cover 10 accounts,** with at most 4 each (`CARDS_PER_ACCOUNT`). The limit moved only one person out. Nobody's first account is Perimeter.
+- **No card has a warm route or a recent grant.** None of the six warm-route people had a paper in the pool. The two researchers with non-conference grants in the past 60 days (Ziquan Zhuang, Stanford; Aaron Calderon, Berkeley) didn't either, so they appear only in the trigger feed.
+- **51 applied papers are not used to pick people,** because their main arXiv category is applied or experimental (`APPLIED_CATEGORIES`). One ship hull paper filed under pure math is excluded by name.
+- **"Likely PI" is generous.** It needs only 10 years since a first paper and 30 works, so some senior postdocs get it.
+- **v1 idea:** count theory papers only, by arXiv category, so labs and large universities are compared fairly.
+
 ## 3. Files
 
 ```
