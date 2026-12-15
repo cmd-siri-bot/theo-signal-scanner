@@ -84,14 +84,15 @@ MIN_MATCH_RATE = 0.9  # the window ends on the latest day OpenAlex covers this w
 
 MIN_ABSTRACTS = 20  # below this, an AI-interest share is flagged as a small sample
 
-# "Lean" alone is an ordinary word, and "LLM" in string theory usually means
-# Lin-Lunin-Maldacena geometry, so only unambiguous phrases count.
+# Case matters in the first pattern: "lean" is an ordinary word, and "LLM" in string
+# theory usually means Lin-Lunin-Maldacena geometry. "OpenAI" is left out because most
+# abstracts that name it cite its results and don't use AI.
 AI_PATTERNS = [
-    re.compile(r"\bAI\b|\bLLMs\b"),  # case-sensitive on purpose
+    re.compile(r"\bAI\b|\bLLMs\b|\bLLM-(?:based|driven|generated|assisted)|\bLean\b|\b(?:Chat)?GPT\b"),
     re.compile(
         r"\b(?:artificial intelligence|machine[- ]learn(?:ing|ed)|deep learning"
-        r"|reinforcement learning|neural networks?|(?:large )?language models?"
-        r"|lean ?4|lean (?:theorem prover|proof assistant)|mathlib"
+        r"|reinforcement learning|neural[- ](?:networks?|quantum states?|operators?|decoders?)"
+        r"|(?:large )?language[- ]models?|diffusion models?|mathlib"
         r"|formal proofs?|formally verified|formal verification"
         r"|proof assistants?|autoformali[sz]ation)\b",
         re.IGNORECASE,

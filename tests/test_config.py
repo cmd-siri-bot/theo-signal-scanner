@@ -38,9 +38,11 @@ class ConfigTest(unittest.TestCase):
             self.assertIn(f"\n{name},", text)
 
     def test_ai_terms(self):
-        for text in ["We use AI tools", "formalized in Lean 4", "a Machine-Learning approach", "in mathlib"]:
+        for text in ["We use AI tools", "formalized in Lean 4", "a Machine-Learning approach", "in mathlib", "verified in Lean.", "found with GPT-6",
+                     "neural quantum states", "an LLM-based prover"]:
             self.assertTrue(mentions_ai(text), text)
-        for text in ["a lean argument", "Boolean lattices", "ai = bi", "Lin-Lunin-Maldacena (LLM) geometry", "we lean on duality"]:
+        for text in ["a lean argument", "Boolean lattices", "ai = bi", "Lin-Lunin-Maldacena (LLM) geometry", "we lean on duality",
+                     "a bound due to OpenAI"]:
             self.assertFalse(mentions_ai(text), text)
 
     def test_settings_load_and_hide_secrets(self):

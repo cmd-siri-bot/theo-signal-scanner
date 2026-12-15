@@ -149,10 +149,11 @@ Siri asked for 1,000 papers on 2026-12-15. The 7-day window held only 90, so hoo
 
 - **Result:** 995 written, 5 blank, covering 1,367 people at target institutions. The run cost $6.58 ($0.0066 a paper).
 - **Accuracy:** Claude Code read 20 random hooks against their abstracts. None invented a result, and 2 were loosely worded. No specialist has read any, so all still need review.
-- **AI use is visible:** 75 papers (7.5%) mention AI, machine learning or formal proof, and about 25 of them say Lean or an AI system helped with the work. The keyword list in `config.py` finds only 42 of the 75, because it misses words such as "Lean" alone, "GPT" and "neural quantum states". The market map's AI share is therefore too low.
+- **AI use is visible:** 75 papers (7.5%) mention AI, machine learning or formal proof, and about 25 of them say Lean or an AI system helped with the work. The keyword list in `config.py` finds only 42 of the 75, because it misses words such as "Lean" alone, "GPT" and "neural quantum states". The market map's AI share was therefore too low.
+- **Wider AI keywords (2026-12-16):** the list now finds 59 of the 75, with 3 extra matches. Most institutions' AI share rose by 1 to 3 points: Perimeter from 1.8% to 2.4%, MIT from 11.2% to 12.5% and KITP unchanged at 3.2%. These replace the step 4 figures. Claude's yes or no per paper will be used for the person score.
 - **Ratings are noisy:** between two prompt versions, the same paper sometimes changed its heavy-calculation rating by 1 or its Theo fit. Most ratings are 1 (483) or 2 (419).
 - **Length:** 137 hooks run over the 35-word limit, up to 44 words.
-- **The 5 blanks:** Claude added an extra closing brace. The code now removes it, and the next run will fill them in for about $0.04.
+- **The 5 blanks:** Claude added an extra closing brace. The code now removes it, and a rerun filled them in for $0.04, so all 1,000 are written.
 
 ## 3. Files
 

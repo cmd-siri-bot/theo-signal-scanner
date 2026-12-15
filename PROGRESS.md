@@ -3,7 +3,7 @@
 Update this at the end of every session and commit it, so either machine can pick up where the other left off.
 
 ## Status
-In progress. Plan approved, steps 1 to 6 of 10 built and tested. Step 7 is built, and its first 10 hooks are waiting for Siri's review.
+In progress. Plan approved, steps 1 to 6 of 10 built and tested. Step 7 is built, and its 1,000 hooks are waiting for Siri's review.
 
 ## Done
 - Spec written (`BRIEF.md`) and project rules set (`CLAUDE.md`)
@@ -18,10 +18,10 @@ In progress. Plan approved, steps 1 to 6 of 10 built and tested. Step 7 is built
 - Step 6: NSF grants for all US targets (`scanner/grants.py`). Five awards were compared with nsf.gov and matched. `data/nserc_manual.csv` has its headers.
 
 ## In progress
-- Step 7: Claude hooks (`scanner/hooks.py`). 995 of 1,000 written on 2026-12-15, in `output/hooks_for_review.csv` on the Mac. 85 offline tests pass. Siri has not reviewed the hooks yet. Findings are in `PLAN.md`.
+- Step 7: Claude hooks (`scanner/hooks.py`). All 1,000 written by 2026-12-16, in `output/hooks_for_review.csv` on the Mac. 85 offline tests pass. Siri has not reviewed the hooks yet. Findings are in `PLAN.md`.
 
 ## Next
-1. Move the repo out of `Documents` on the Mac (see blockers), then rerun `--hooks 1000` to fill the 5 blanks
+1. Siri reads a sample of the hooks in `output/hooks_for_review.csv`
 2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
 3. Step 8: scores and all five tabs for the pilot, then step 9 (all 25) and step 10 (walkthrough and clean-clone run)
 
@@ -30,7 +30,7 @@ To run the scanner so far: `python run_v0.py --pilot`. Claude is only called if 
 To run the tests: `python -m unittest discover -s tests -t .`
 
 ## Blockers and open questions
-- iCloud syncs `Documents` on the Mac and moved about 15,000 project files off the disk, which made runs hang. The repo should live outside `Documents` and `Desktop`.
+- iCloud syncs `Documents` on the Mac and moved about 15,000 project files off the disk, which made runs hang. Siri is keeping the repo there, so the folder needs **Keep Downloaded** set in Finder. The files were downloaded again on 2026-12-16.
 - Leave conference grants out of the grant score? See "Found in step 6" in `PLAN.md`.
 - Optional: confirm the OpenAlex profiles of Mikelsons, Abram, Kani and Farquhar. To accept one, move its ID from `to_confirm` to `openalex_author_id` in `data/fp_researchers.csv` and set `confidence` to `confirmed`.
 - The code has not been run on Windows yet.
@@ -45,4 +45,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-15 | Mac | Siri reviewed the FirstPrinciples list; built and tested step 6 |
 | 2026-12-15 | Mac | Finished step 5 after arXiv's limit cleared |
 | 2026-12-15 | Mac | Built step 7 and sent the first 10 papers to Claude |
-| 2026-12-16 | Mac | Wrote 995 hooks; found that iCloud was moving project files off the disk |
+| 2026-12-16 | Mac | Wrote 1,000 hooks; found that iCloud was moving project files off the disk; widened the AI keywords |
