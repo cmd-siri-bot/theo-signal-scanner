@@ -107,6 +107,20 @@ Papers with 15 or fewer authors, 2025-12-15 to 2026-12-15:
 - **All-sizes counts are too low for big experiments,** because OpenAlex lists only the first 100 authors.
 - **Checks:** fetched records matched OpenAlex's totals. The printed affiliation matched for every scored author at Perimeter and KITP, and for over 99% at MIT.
 
+### Found in step 6: NSF grants, all targets
+
+Awards dated 2025-06-15 to 2026-12-15. Five were compared with NSF's public pages, and investigator, dates, amount and title all matched.
+
+- **NSF's paging loses awards.** Reading Brown, Stony Brook and Princeton page by page missed five. The code now asks for up to 100 at once, splits longer lists by date, and stops if the total disagrees with NSF's count.
+- **NSF renamed its math division** from DMS to MMS during our window. The code accepts both.
+- **Institute-level awards:** IAIFI ($24.9M, May 2026), SLMath ($17M), IPAM ($17M), ICERM ($16.5M) and the Institute for Advanced Study's School of Mathematics ($9M).
+- **Eight awards from AIMing,** NSF's program for AI, formal methods and mathematical reasoning: two each at Stanford and UCLA, and one each at Caltech, Berkeley, Princeton and Brown. They are flagged `ai_for_math`.
+- **Only three awards fall in the 60-day "why now" window,** because NSF makes most awards in summer. One of them is a $20K conference grant.
+- **No NSF data** for the Canadian targets, the DOE labs or Flatiron. Their grant score stays blank.
+- **Left out:** experimental physics, condensed matter theory and NSF's quantum technology programs, because they fall outside the brief's math and theoretical physics scope.
+
+**Open question for step 8:** the plan scores grants by number of awards, so a $20K conference grant counts as much as IAIFI's $24.9M. Recommended: leave conference grants out of the score but keep them in the trigger feed.
+
 ## 3. Files
 
 ```
