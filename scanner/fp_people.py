@@ -16,8 +16,8 @@ from pathlib import Path
 
 from scanner import config
 from scanner.institutions import normalize
+from scanner.openalex import API, fetch_all, short_id
 
-API = "https://api.openalex.org/"
 PEOPLE_PATH = config.DATA_DIR / "fp_researchers.csv"
 ADDED_COLUMNS = ["to_confirm", "evidence"]
 TRUSTED = ("high", "confirmed")
@@ -29,10 +29,6 @@ RELEVANT_FIELDS = {"17", "26", "31"}
 
 # Profiles where OpenAlex has merged two people. Only relevant fields are kept.
 MIXED_PROFILES = {"A5005344298"}  # Xingyang Yu, mixed with a Harbin author
-
-
-def short_id(url: str | None) -> str:
-    return (url or "").rsplit("/", 1)[-1]
 
 
 def name_key(name: str) -> frozenset:
@@ -58,17 +54,6 @@ def staff_papers(client) -> list[dict]:
                     found[work["id"], name_key(name)] = {
                         "name": name, "author_id": short_id(authorship["author"]["id"]), "title": work["title"]}
     return list(found.values())
-
-
-def fetch_all(client, filter_text: str, select: str, entity: str = "works") -> list[dict]:
-    results, page = [], 1
-    while True:
-        data = client.get_json(API + entity, {
-            "filter": filter_text, "select": select, "per_page": 100, "page": page})
-        results += data["results"]
-        if not data["results"] or len(results) >= data["meta"]["count"]:
-            return results
-        page += 1
 
 
 def recent_places(profile: dict) -> set:

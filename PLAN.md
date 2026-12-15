@@ -84,7 +84,26 @@ Visitors to these institutes mostly publish under their home university. Decisio
 - The five high-confidence FirstPrinciples people have 136 co-authors. Four of them are now at a target institution: Max Hübner (Harvard), David C. Del Rey Fernández and Stephen L. Smith (Waterloo), and Charbel Farhat (Stanford).
 - Warm routes carry 15 points in both scores, so most accounts and people will get none. That is a real result, not missing data.
 - Confirming Marcin Abram, Nickvash Kani and Collin Farquhar would add more, including co-authors at the Institute for Advanced Study, Los Alamos and MIT.
-- OpenAlex counts MIT Lincoln Laboratory as part of MIT. Step 4 should check how much that inflates MIT's numbers.
+- OpenAlex counts MIT Lincoln Laboratory as part of MIT. Step 4 leaves it out.
+
+### Found in step 4: market map for the pilot
+
+Papers with 15 or fewer authors, 2025-12-15 to 2026-12-15:
+
+| Counted at | Active authors | Papers | Quantum information authors | Papers mentioning AI |
+| --- | --- | --- | --- | --- |
+| Perimeter | 284 | 460 | 92 | 1.8% |
+| KITP | 30 | 62 | 8 | 3.2% |
+| UCSB (KITP's parent, not scored) | 373 | 363 | 66 | 6.8% |
+| MIT | 1,505 | 1,518 | 277 | 11.2% |
+| IAIFI (shown under MIT, not scored) | 68 | 87 | 10 | 44% |
+
+- **Only research papers count.** OpenAlex also lists 88 recorded Perimeter talks, which credit speakers to Perimeter.
+- **IAIFI is filed under both MIT and Harvard.** It is shown under MIT and will be left out of Harvard.
+- **The seven subfields are broader than theory.** Atomic and Molecular Physics, and Optics is MIT's largest, with 594 authors, and includes experimental optics and medical imaging. University counts are therefore an upper limit on the theory market.
+- **Author counts are approximate.** OpenAlex splits some people into several profiles: about 6% of names at Perimeter and 4% at MIT have more than one. Some of those are different people who share a name.
+- **All-sizes counts are too low for big experiments,** because OpenAlex lists only the first 100 authors.
+- **Checks:** fetched records matched OpenAlex's totals. The printed affiliation matched for every scored author at Perimeter and KITP, and for over 99% at MIT.
 
 ## 3. Files
 

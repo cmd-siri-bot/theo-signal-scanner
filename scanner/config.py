@@ -58,9 +58,33 @@ ROLE_POINTS = {"likely PI": 15, "likely postdoc": 8, "unclear": 0}
 
 MAX_AUTHORS = 15  # papers with more are treated as large collaborations
 
-# "Lean" alone is an ordinary word, so only unambiguous phrases count.
+# Only these OpenAlex types count as research. "other" is left out because it
+# includes Perimeter's recorded talks, which credit visiting speakers to Perimeter.
+RESEARCH_TYPES = ["article", "preprint", "conference-paper", "review", "book-chapter", "book"]
+
+# Both topics sit inside Atomic and Molecular Physics, and Optics.
+QUANTUM_TOPICS = {
+    "T10020": "Quantum Information and Cryptography",
+    "T10682": "Quantum Computing Algorithms and Architecture",
+}
+
+# Units OpenAlex files under a target that would distort its count.
+EXCLUDED_UNITS = {
+    "Massachusetts Institute of Technology (IAIFI)": {"I4210122954": "MIT Lincoln Laboratory"},
+    "Harvard University": {"I4210160315": "IAIFI, a shared institute counted under MIT"},
+}
+# Units worth showing on their own row.
+SHOWN_UNITS = {
+    "Massachusetts Institute of Technology (IAIFI)": {
+        "I4210160315": "NSF AI Institute for Artificial Intelligence and Fundamental Interactions"},
+}
+
+MIN_ABSTRACTS = 20  # below this, an AI-interest share is flagged as a small sample
+
+# "Lean" alone is an ordinary word, and "LLM" in string theory usually means
+# Lin-Lunin-Maldacena geometry, so only unambiguous phrases count.
 AI_PATTERNS = [
-    re.compile(r"\bAI\b|\bLLMs?\b"),  # case-sensitive on purpose
+    re.compile(r"\bAI\b|\bLLMs\b"),  # case-sensitive on purpose
     re.compile(
         r"\b(?:artificial intelligence|machine[- ]learn(?:ing|ed)|deep learning"
         r"|reinforcement learning|neural networks?|(?:large )?language models?"
