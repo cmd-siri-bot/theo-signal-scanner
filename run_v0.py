@@ -45,13 +45,18 @@ def run(client, targets_wanted: list | None, windows, hook_limit: int) -> None:
         own = sum(t["scope"] == "own" for t in found)
         print(f"  {name}: {own} own, {len(found) - own} parent ({covered})")
 
-    rows = hooks.run(client.settings, client.log, recent["papers"], hook_limit)
+    if not hook_limit:
+        print("Hooks: none requested. Add --hooks N to write them.")
+        return
+    print(f"Looking for {hook_limit} papers to write hooks for:")
+    pool, first_day = papers.add_older(client, chosen, recent, hook_limit)
+    rows = hooks.run(client.settings, client.log, pool, hook_limit)
     written = [r for r in rows if r["hook"]]
-    print(f"Hooks: {len(written)} written, {len(rows) - len(written)} left blank, "
-          f"{len(recent['papers']) - len(rows)} papers not sent. All need review.")
+    print(f"Hooks: {len(written)} written and {len(rows) - len(written)} left blank, "
+          f"from papers submitted {first_day} to {recent['end']}. All need review.")
     if rows:
-        each = sum(r["usd"] for r in rows) / len(rows)
-        print(f"  ${each:.4f} per paper, so about ${each * len(recent['papers']):.2f} for all {len(recent['papers'])}")
+        print(f"  ${sum(r['usd'] for r in rows) / len(rows):.4f} per paper")
+        hooks.write_review(config.OUTPUT_DIR / "hooks_for_review.csv", rows, pool)
 
 
 def main() -> int:
@@ -62,7 +67,8 @@ def main() -> int:
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(),
                         help="count back from this date, YYYY-MM-DD (default: today)")
     parser.add_argument("--hooks", type=int, default=0, metavar="N",
-                        help="send at most N papers to Claude, which costs money (default: 0)")
+                        help="write hooks for N papers, going back past 7 days if needed; "
+                             "this calls Claude, which costs money (default: 0)")
     args = parser.parse_args()
     if args.hooks < 0:
         parser.error("--hooks can't be negative")

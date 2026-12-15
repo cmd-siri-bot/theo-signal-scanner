@@ -3,7 +3,10 @@ from datetime import date, timedelta
 
 from scanner.config import Windows
 from scanner.http_cache import FetchError
-from scanner.papers import choose_window, match_by_doi, match_by_title, parse_feed, people_at_targets, pull_arxiv, run
+from unittest import mock
+
+from scanner import papers as papers_module
+from scanner.papers import add_older, choose_window, match_by_doi, match_by_title, parse_feed, people_at_targets, pull_arxiv, run
 
 OA = "https://openalex.org/"
 DAY = date(2026, 12, 15)
@@ -112,6 +115,30 @@ class MatchTest(unittest.TestCase):
         counts = result["counts"]
         self.assertEqual(list(counts.values()), [15, 1, 1, 1, 1, 11])
         self.assertEqual(counts["submitted in the window"], sum(list(counts.values())[1:]))
+
+
+class AddOlderTest(unittest.TestCase):
+    def go(self, wanted):
+        weeks = []
+
+        def pull(client, start, end):
+            weeks.append((start, end))
+            return [{"arxiv_id": str(len(weeks))}]
+
+        recent = {"papers": [{"arxiv_id": "0"}], "start": date(2026, 12, 4)}
+        with mock.patch.object(papers_module, "pull_arxiv", pull), \
+                mock.patch.object(papers_module, "match_by_doi"), mock.patch("builtins.print"), \
+                mock.patch.object(papers_module, "keep_target_papers",
+                                  lambda c, p, t: (p, {"submitted in the window": 1})):
+            return add_older(None, [], recent, wanted), weeks
+
+    def test_goes_back_week_by_week_without_gaps_or_overlap(self):
+        (found, start), weeks = self.go(3)
+        self.assertEqual(weeks, [(date(2026, 11, 27), date(2026, 12, 3)), (date(2026, 11, 20), date(2026, 11, 26))])
+        self.assertEqual((len(found), start), (3, date(2026, 11, 20)))
+
+    def test_does_nothing_when_there_are_enough(self):
+        self.assertEqual(self.go(1)[1], [])
 
 
 if __name__ == "__main__":

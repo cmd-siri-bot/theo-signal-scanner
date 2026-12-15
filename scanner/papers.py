@@ -153,16 +153,9 @@ def people_at_targets(paper: dict, targets: list) -> list[dict]:
     return people
 
 
-def run(client, targets: list, windows) -> dict:
-    """Return the kept papers, plus counts of everything that was dropped and why."""
-    first = windows.as_of - timedelta(days=2 * config.PAPER_DAYS - 1)
-    pulled = pull_arxiv(client, first, windows.as_of)
-    match_by_doi(client, pulled)
-    rates = daily_match_rates(pulled)
-    start, end = choose_window(rates, windows.as_of)
-
-    in_window = [p for p in pulled if start.isoformat() <= p["submitted"] <= end.isoformat()]
-    small = [p for p in in_window if len(p["authors"]) <= config.MAX_AUTHORS]
+def keep_target_papers(client, papers: list, targets: list) -> tuple[list, dict]:
+    """Return papers with a target author, plus counts of what was dropped and why."""
+    small = [p for p in papers if len(p["authors"]) <= config.MAX_AUTHORS]
     for paper in small:
         if paper["work"] is None:
             match_by_title(client, paper)
@@ -173,10 +166,38 @@ def run(client, targets: list, windows) -> dict:
         people = people_at_targets(paper, targets)
         if people:
             kept.append({**paper, "people": people})
-    return {"start": start, "end": end, "rates": rates, "papers": kept, "counts": {
-        "submitted in the window": len(in_window),
-        "dropped, over 15 authors": len(in_window) - len(small),
+    return kept, {
+        "submitted in the window": len(papers),
+        "dropped, over 15 authors": len(papers) - len(small),
         "dropped, not in OpenAlex yet": len(small) - len(matched),
         "dropped, no institution listed": len(matched) - len(located),
         "dropped, no target institution": len(located) - len(kept),
-        "kept": len(kept)}}
+        "kept": len(kept)}
+
+
+def run(client, targets: list, windows) -> dict:
+    """The latest 7 days. These are the papers the trigger feed uses."""
+    first = windows.as_of - timedelta(days=2 * config.PAPER_DAYS - 1)
+    pulled = pull_arxiv(client, first, windows.as_of)
+    match_by_doi(client, pulled)
+    rates = daily_match_rates(pulled)
+    start, end = choose_window(rates, windows.as_of)
+    in_window = [p for p in pulled if start.isoformat() <= p["submitted"] <= end.isoformat()]
+    kept, counts = keep_target_papers(client, in_window, targets)
+    return {"start": start, "end": end, "rates": rates, "papers": kept, "counts": counts}
+
+
+def add_older(client, targets: list, recent: dict, wanted: int) -> tuple[list, date]:
+    """Go back a week at a time until there are enough papers. Returns them and the first day covered."""
+    papers, start = list(recent["papers"]), recent["start"]
+    for _ in range(config.HOOK_MAX_WEEKS):
+        if len(papers) >= wanted:
+            break
+        end, start = start - timedelta(days=1), start - timedelta(days=7)
+        pulled = pull_arxiv(client, start, end)
+        match_by_doi(client, pulled)
+        kept, counts = keep_target_papers(client, pulled, targets)
+        papers += kept
+        print(f"  {start} to {end}: kept {len(kept)} of {counts['submitted in the window']}, "
+              f"{len(papers)} so far", flush=True)
+    return papers, start

@@ -143,6 +143,17 @@ Sent on 2026-12-15 with `claude-sonnet-5-5` at high effort, taking papers from e
 - **AI mentions:** 2 of 10, both correct. 2612.12420 explains an AI-driven result, and 2612.14103 uses Lean 4.
 - **Formatting:** one answer had a stray brace. New answers with unbalanced braces are now retried.
 
+### Found in step 7: 1,000 hooks
+
+Siri asked for 1,000 papers on 2026-12-15. The 7-day window held only 90, so hooks go back to 2026-09-25. The trigger feed still uses 7 days. The prompt was changed twice first, to keep conditions, use plainer words and name any AI or Lean use.
+
+- **Result:** 995 written, 5 blank, covering 1,367 people at target institutions. The run cost $6.58 ($0.0066 a paper).
+- **Accuracy:** Claude Code read 20 random hooks against their abstracts. None invented a result, and 2 were loosely worded. No specialist has read any, so all still need review.
+- **AI use is visible:** 75 papers (7.5%) mention AI, machine learning or formal proof, and about 25 of them say Lean or an AI system helped with the work. The keyword list in `config.py` finds only 42 of the 75, because it misses words such as "Lean" alone, "GPT" and "neural quantum states". The market map's AI share is therefore too low.
+- **Ratings are noisy:** between two prompt versions, the same paper sometimes changed its heavy-calculation rating by 1 or its Theo fit. Most ratings are 1 (483) or 2 (419).
+- **Length:** 137 hooks run over the 35-word limit, up to 44 words.
+- **The 5 blanks:** Claude added an extra closing brace. The code now removes it, and the next run will fill them in for about $0.04.
+
 ## 3. Files
 
 ```

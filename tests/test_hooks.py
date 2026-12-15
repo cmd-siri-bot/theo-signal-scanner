@@ -6,7 +6,7 @@ from types import SimpleNamespace as NS
 
 from scanner.config import Settings
 from scanner.hooks import SERVICE, build_request, check_answer, run, sample
-from scanner.http_cache import CostLog, FetchError
+from scanner.http_cache import BudgetExceeded, CostLog, FetchError
 
 GOOD = {"heavy_calc": 2, "heavy_calc_reason": "It says so.", "mentions_ai_or_formal": False,
         "hook": "Computes a\n thing.", "theo_fit": "verification", "theo_fit_reason": "It has proofs."}
@@ -75,10 +75,14 @@ class HooksTest(unittest.TestCase):
         self.assertEqual(len(api.requests), 1)
 
     def test_check_answer_rejects_bad_fields(self):
-        for change in ({"heavy_calc": 4}, {"heavy_calc": True}, {"hook": " "}, {"hook": "Done.}"}, {"theo_fit": "other"},
+        for change in ({"heavy_calc": 4}, {"heavy_calc": True}, {"hook": " "}, {"hook": "A {b."}, {"theo_fit": "other"},
                        {"mentions_ai_or_formal": "no"}, {"extra": 1}):
             with self.subTest(change), self.assertRaises(ValueError):
                 check_answer(json.dumps({**GOOD, **change}))
+
+    def test_one_extra_closing_brace_is_removed(self):
+        for text, want in (("Done.}", "Done."), ("Uses x^{2}", "Uses x^{2}")):
+            self.assertEqual(check_answer(json.dumps({**GOOD, "theo_fit_reason": text}))["theo_fit_reason"], want)
 
     def test_limit_is_never_passed_and_covers_each_category(self):
         papers = [paper(f"2612.0000{i}", "quant-ph") for i in range(5)] + [paper("2612.00009", "math.CO")]
@@ -93,6 +97,20 @@ class HooksTest(unittest.TestCase):
             self.go(None, settings=Settings(claude_model="claude-sonnet-5-5"))
         with self.assertRaises(ValueError):
             self.go(FakeApi(), settings=Settings(anthropic_api_key="x", claude_model="unknown"))
+
+    def test_spending_stop_prevents_another_call(self):
+        self.log.add_call(SERVICE, 10.0)
+        api = FakeApi(reply())
+        with self.assertRaises(BudgetExceeded):
+            self.go(api)
+        self.assertEqual(api.requests, [])
+
+    def test_many_papers_run_in_parallel_and_stay_in_order(self):
+        papers = [{**paper(f"2612.{i:05}"), "title": f"Paper {i}"} for i in range(50)]
+        rows = self.go(FakeApi(*[reply()] * 50), papers, limit=None)
+        self.assertEqual([r["arxiv_id"] for r in rows], [p["arxiv_id"] for p in papers])
+        self.assertEqual(self.log.calls[SERVICE], 50)
+        self.assertAlmostEqual(self.log.usd[SERVICE], 0.15)
 
 
 if __name__ == "__main__":

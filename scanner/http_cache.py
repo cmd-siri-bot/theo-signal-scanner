@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -97,22 +98,25 @@ class CostLog:
         self.calls: dict[str, int] = {}
         self.hits: dict[str, int] = {}
         self.usd: dict[str, float] = {}
+        self.lock = threading.Lock()  # Claude calls run in parallel
 
     def spent_today(self, service: str) -> float:
         saved = read_json(self.path) or {}
         return saved.get(self.today().isoformat(), {}).get(service, 0.0)
 
     def add_hit(self, service: str) -> None:
-        self.hits[service] = self.hits.get(service, 0) + 1
+        with self.lock:
+            self.hits[service] = self.hits.get(service, 0) + 1
 
     def add_call(self, service: str, usd: float = 0.0) -> None:
-        self.calls[service] = self.calls.get(service, 0) + 1
-        self.usd[service] = self.usd.get(service, 0.0) + usd
-        if usd:
-            saved = read_json(self.path) or {}
-            day = saved.setdefault(self.today().isoformat(), {})
-            day[service] = day.get(service, 0.0) + usd
-            write_json(self.path, saved)
+        with self.lock:
+            self.calls[service] = self.calls.get(service, 0) + 1
+            self.usd[service] = self.usd.get(service, 0.0) + usd
+            if usd:
+                saved = read_json(self.path) or {}
+                day = saved.setdefault(self.today().isoformat(), {})
+                day[service] = day.get(service, 0.0) + usd
+                write_json(self.path, saved)
 
     def summary(self) -> str:
         lines = ["API use this run:"]

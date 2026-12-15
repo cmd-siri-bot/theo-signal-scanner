@@ -110,6 +110,9 @@ CLAUDE_PRICES = {
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
 }
+CLAUDE_RUN_STOP_USD = 10.00
+CLAUDE_WORKERS = 8
+HOOK_MAX_WEEKS = 26  # how far back to look for more papers to write hooks for
 
 
 def months_before(day: date, months: int) -> date:
