@@ -1,0 +1,144 @@
+# Plan: research signal scanner v0
+
+Status: **approved by Siri on 2026-12-15, with the recommended option for every decision in section 1.**
+
+Before planning, I made a few small read-only calls to ROR, OpenAlex, NSF and arXiv to test the brief's assumptions. Anything marked "checked" below comes from those calls.
+
+## 1. Decisions for Siri
+
+If you approve without comment, I'll build the recommended option.
+
+| # | Question | Recommendation |
+| --- | --- | --- |
+| 1 | **Which papers count as "past 7 days"?** OpenAlex had 0 of 100 sampled arXiv papers that were one day old, and 97 of 100 that were seven days old. Without OpenAlex we can't see institutions. | Use a 7-day window that ends a few days ago. I'll measure the lag in the pilot, set the end date from it, and print the exact dates in the output. |
+| 2 | **What triggers the "why now" override?** The brief counts new papers as triggers, and every person card has a new paper. Everyone would jump to the top. | Only grants and program starts in the past 60 days count. Papers stay in the feed but don't override the score. |
+| 3 | **How do we score an institute inside a university?** Using the parent's ROR gives Fields all of Toronto: 838 works instead of 13. KITP would go from 70 to at least UCSB's 540. | Score on the institute's own works. Show the parent's numbers in separate columns, never added in. |
+| 4 | **How do we score accounts NSF can't cover?** Canadian accounts have no NSF data here. DOE labs and Flatiron are mainly funded elsewhere. All would lose up to 20 points for missing data. | Leave the grant score blank, rescale the score to the points available, and show both raw and rescaled scores. Fill in NSERC by hand for the top 5 Canadian accounts. |
+| 5 | **What does "research density" mean?** Raw volume favours big universities: MIT has 2,083 works and Perimeter 572. | Score on distinct active authors, on a log scale. Also show works and works per author. |
+| 6 | **Who gets the 10 "room to expand" points?** `targets.csv` has no field for this, and the notes don't settle it. | 10 points if `type` is `institute` or the notes mention a department, division, theory group or thematic program. You can override it per account. |
+| 7 | **Is Randy Davila staff?** Our file says no, but arXiv 2608.04040 lists "First Principles, Toronto" as one of his affiliations. | Keep him as a network signal only, worth no warm-route points, until you confirm. |
+| 8 | **Should we send your email to arXiv and NSF?** `.env.example` has a `CONTACT_EMAIL` for the User-Agent. | Send no email unless you fill it in. |
+
+**Needed from you before the pilot:** a `.env` with your OpenAlex key, Anthropic key and `CLAUDE_MODEL`. There is no `.env` on this Mac yet.
+
+## 2. What looks wrong or unclear in the brief
+
+### Conflicts between rules
+
+- **NSF responses contain emails and phone numbers.** Every award includes `piEmail`, `poEmail`, `poPhone` and `awardeePhone`, and the `pi` field has the email inside it. Caching "every response" would break the "store no email addresses" rule. I'll strip these before anything reaches disk. arXiv comments and affiliation strings get the same email filter.
+- **`WALKTHROUGH.md` won't sync.** It belongs in `output/`, which git ignores. The same goes for the workbook. I'll follow the rule, so copy them yourself if you need them on Cortana.
+- **Market map counts could include huge collaborations.** The 15-author limit applies only to Step 2, but one large experiment can add many "active researchers" to a lab. I'll apply the limit to the scored counts too and show the unfiltered count beside them.
+
+### Matching institutions (checked)
+
+The ROR matcher's `chosen` flag isn't enough to set confidence. It picked nothing for 8 of the 25 targets, including Perimeter, Princeton, Berkeley and the Institute for Advanced Study.
+
+| Target | Problem | Fix |
+| --- | --- | --- |
+| Institute for Advanced Study | Three institutes share the name; two are German | Use the US record, `00f809463` |
+| SLMath | Listed under its old name, Mathematical Sciences Research Institute | Use `05hs5r386` |
+| CRM, PIMS | The matcher returned the university instead | Use their own records, `03czdsq06` and `04w49dw51`, with the university as parent |
+| IPAM, ICERM | No ROR record found | Search affiliation text for the institute's name; leave the ROR blank with a note |
+| UCLA, UCSB, Berkeley | The University of California System scores higher | Match the campus, never the system |
+
+I'll also fill in the missing parents for CRM and PIMS. PIMS spans several universities, so UBC is only its listed host here.
+
+### Data gaps
+
+- **About 27% of recent arXiv papers in our subfields have no institution in OpenAlex** (checked: 1,351 of 1,848 have one). We'll miss some researchers, and I'll report how many papers were dropped.
+- **Subfields:** all seven IDs match their names (section 6). Quantum information does sit under Atomic and Molecular Physics, and Optics: 329 of the arXiv papers mentioning "quantum error correction" are there, against 14 in the next subfield. That subfield also holds laser and atomic physics, so I'll add a separate quantum information count.
+- **Two relevant areas fall outside the seven subfields.** General relativity is filed under Astronomy, and quantum many-body theory under Condensed Matter. This will undercount Perimeter. I'll note it and leave a fix for v1.
+- **FirstPrinciples authors are ambiguous.** OpenAlex returns 80 matches for Christopher Stewart and 18 for Xingyang Yu. It also splits Randy Davila across at least two profiles. Nobody gets high confidence on name alone.
+- **"Lean" is an ordinary word.** I'll match phrases such as "Lean 4", "Lean theorem prover" and "mathlib", not "lean" alone.
+- **Career stage is a guess.** Merged or split profiles distort first-publication dates, so the column will be called `likely_role_estimate`.
+- **"3 countries or institution types"** can only mean types, because all targets are in Canada or the US.
+
+### NSF API (partly checked)
+
+- NSF's documentation page refused my direct request. I read its parameter list only as a search excerpt. Please open https://resources.research.gov/common/webapi/awardapisearch-v1.htm in a browser if you want to check it yourself.
+- `awardeeName`, `startDateStart`, `startDateEnd` and `rpp` worked in test calls. I'll test `offset` and program filters before relying on them.
+- The docs say `printFields` no longer works, and responses do return every field. The brief's plan to choose fields won't work, so I'll drop them after download.
+- Results cover all sciences: Princeton's 93 awards include marine geology. I'll filter by NSF division and program, and log what gets excluded.
+- Start dates can be in the future. The 60-day trigger will use the award date, and the feed will show both dates.
+- IPAM and ICERM awards should appear under UCLA and Brown, so I'll search for those two by name.
+
+## 3. Files
+
+```
+run_v0.py               runs every step; --pilot (3 institutions) or --all
+requirements.txt        requests, pandas, openpyxl, python-dotenv, anthropic
+scanner/
+  config.py             dates, subfields, score weights, AI terms, limits
+  http_cache.py         cache, per-host pacing, contact-detail filter, cost log
+  institutions.py       ROR and OpenAlex IDs, parents, confidence
+  fp_people.py          FirstPrinciples author candidates and co-authors
+  market_map.py         authors and works by institution and subfield
+  papers.py             arXiv pull and OpenAlex matching
+  grants.py             NSF awards and the NSERC manual file
+  hooks.py              one Claude call per kept paper
+  scoring.py            account and person scores, with each component shown
+  outputs.py            workbook, CSVs, Perimeter brief, walkthrough
+tests/                  offline tests using small invented samples
+data/nserc_manual.csv   headers only, for Siri to fill in
+```
+
+`targets.csv` and `fp_researchers.csv` will be updated with IDs, confidence and notes. Tests use Python's built-in `unittest`, so there are no extra dependencies.
+
+## 4. Build order and tests
+
+Each step ends with its tests passing, `PROGRESS.md` updated, and a commit and push.
+
+The pilot uses **Perimeter** (needed for the brief, no NSF data), **MIT** (large, with NSF grants) and **KITP** (an institute inside a university). Together they cover the hardest cases.
+
+| Step | Build | Test before moving on |
+| --- | --- | --- |
+| 1 | Config, cache and cost log | A repeat call uses the cache. No key or contact detail reaches disk. arXiv calls are at least 3 seconds apart. |
+| 2 | Institution matching for all 25 | Every known problem in section 2 resolves correctly. **You review the table.** |
+| 3 | FirstPrinciples authors and co-authors | Each candidate shows its evidence. **You confirm the IDs**; only high confidence creates a warm route. |
+| 4 | Market map, pilot | Work counts match OpenAlex's own totals. I check 10 authors by hand. |
+| 5 | arXiv papers, pilot | Match rate reported by paper age. Unmatched and dropped papers are counted. |
+| 6 | NSF grants, pilot | Award totals match the API. I open 5 awards on nsf.gov and compare. |
+| 7 | Claude hooks, pilot | Run 10 papers first. **You read those 10** before I run the rest. Invalid JSON is retried once, then left blank with a note. |
+| 8 | Scores and all five tabs, pilot | Components add up to the total, with no score above 100. Every row has a source link, and every blank has a note. |
+| 9 | All 25 institutions | Check cost and paper count before calling Claude. Review the top 20 for obvious mistakes. |
+| 10 | Walkthrough and clean-clone run | A fresh clone runs end to end, and a second run makes no new paid calls. The code avoids platform-specific paths, but **you would need to run it on Cortana** to confirm Windows. |
+
+Steps 5 and 6 come before scoring because the account score needs grants and warm routes.
+
+## 5. Cost and limits
+
+- **OpenAlex:** list calls cost $0.0001, text searches $0.001, and single-record lookups are free. A free key gives $1 a day. The market map should need a few hundred list calls, or a few cents. The run will stop at $0.80 a day.
+- **arXiv:** the four categories had 1,440 papers in the past week, so about 15 calls at 100 per page. Metadata only, one connection, 3 seconds apart.
+- **Claude:** only papers with a target-institution author and 15 or fewer authors are sent. I don't know that number yet. Step 7 will measure the cost per paper, and I'll give you the projected total before the full run.
+
+## 6. Scoring details
+
+**Subfield IDs, checked against OpenAlex:**
+
+| ID | Subfield |
+| --- | --- |
+| 3106 | Nuclear and High Energy Physics |
+| 2610 | Mathematical Physics |
+| 3109 | Statistical and Nonlinear Physics |
+| 3107 | Atomic and Molecular Physics, and Optics |
+| 2607 | Discrete Mathematics and Combinatorics |
+| 2602 | Algebra and Number Theory |
+| 2608 | Geometry and Topology |
+
+Both sets of weights in the brief add up to 100, so I'll keep them. My assumptions where the brief is silent:
+
+- **Grants, 20 points:** scaled by number of relevant awards, not dollars, so one large institute award doesn't dominate.
+- **AI interest, 15 points:** scaled against the highest account. Accounts with fewer than 20 abstracts are flagged as a small sample.
+- **Warm routes, 15 points:** 5 points per distinct co-author, up to 15.
+- **Heavy calculation, 15 points:** 5 points per level of Claude's 0–3 rating.
+- **Likely PI:** first paper at least 10 years ago and at least 30 works. **Likely postdoc:** first paper 3 to 9 years ago. Everyone else is "unclear" and gets 0.
+- **Several papers per person:** use the one with the highest heavy-calculation rating, then the newest.
+- **NSF investigators:** matched to OpenAlex by name and institution. Uncertain matches stay in the feed but don't change a person's score.
+
+## 7. Left for v1
+
+- Automated NSERC and DOE grants
+- General relativity and quantum many-body subfields
+- Affiliations for papers OpenAlex hasn't processed
+- Weights tuned on real discovery conversations
+- A way to sync outputs between machines
