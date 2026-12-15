@@ -1,0 +1,39 @@
+arxiv_id,group,evidence
+2610.37899,lean,Main results formally verified in Lean 4
+2610.31638,lean,The total--total composition separation is also formalized in Lean.
+2610.10673,lean,The new formula is rigorously derived via a Lean-formalized dependency graph (DAG)
+2609.40062,lean,"To help with verifiability, we release Lean 4 code for our results."
+2611.31775,lean,"The definitions, key theorems and models of each entry are verified in Lean."
+2610.02939,lean,improved complexity scaling and Lean coverage
+2611.41011,lean,Added a Lean 4 formalization of Theorem 1.1.
+2612.02415,lean,A Lean proof of the main theorem was registered on Palomar
+2612.15577,lean,we report a Lean 4 formalization of the Kreuzer-Skarke classification chain
+2611.06616,lean,"We present LeanVOA, a Lean 4 library for the theory of vertex operator algebras"
+2610.06742,lean,We provide a Lean certificate for our proofs.
+2610.17286,lean and ai,The proof itself was enabled by LLM-based autoformalization
+2610.17708,lean and ai,"We construct the library and the program proofs, under human supervision, using an LLM-based prover agent"
+2611.23469,lean and ai,An AI agent that proposes devices based on our compiler's checked results
+2610.40598,ai,"GPT 5.5 Pro was used, with extensive guidance from the authors, for only a few minor technical aspects of the proof."
+2610.10734,ai,Many of the technical results in this paper were completed with AI under human supervision.
+2610.39032,ai,was originally found by AI
+2611.13281,ai,"This note describes a new construction, found by ChatGPT Astra"
+2611.26229,ai,"The proof was found by GPT-6 Astra, following the directions of the author."
+2611.36835,ai,which was found by GPT-6 Astra
+2612.02300,ai,All technical ideas in executing this plan are due to GPT Astra Pro.
+2610.24154,ai,The counterexample was discovered with AI assistance.
+2610.06535,ai,"We restrict the syndrome search using group symmetry and language-model agents, followed by deterministic solving and independent verification."
+2610.10731,ai,We identify the quadcycle codes by an AI-assisted search
+2610.22367,ai,large language models (LLMs) propose circuit designs and an independent evaluator verifies and scores them
+2611.00620,ai,"a large language model (LLM)-based agent, equipped with tools and a structured workflow, proposes candidate Hamiltonian and Lindbladian models"
+2611.37922,ai,"Over five weeks, a team of supervised agents tested ways to slow this loss at room temperature."
+2610.00435,ai,We study how AI agents discover and validate scientific formulas
+2611.30043,ai,an agent using qlaybot passes 81.5% of the benchmark tasks
+2610.18713,responds,We present a proof of this conjecture claimed by Epoch AI
+2611.11626,responds,"The proof was discovered by David Turturean using a research system developed at Physical Superintelligence (PSI), in combination with a non-public Anthropic model."
+2610.12392,responds,a cyclic encoding adapted from OpenAI's 3D aperiodic tile
+2610.25204,responds,Both conjectures were claimed to be true in manuscripts by OpenAI
+2612.07294,responds,Shortly afterwards OpenAI proved the Linear List Hadwiger Theorem
+2611.06917,responds,OpenAI recently reported a proof that none exists.
+2611.14512,responds,These are closely related to the bound states whose existence was recently discovered by OpenAI.
+2610.30761,responds,recovering a recent result due to Nehoran--Slote--Yuen and OpenAI
+2611.41566,responds,Recent preprints from OpenAI and Anthropic claim to give sub-exponential time algorithms for exact model counting.

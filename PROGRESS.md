@@ -3,7 +3,7 @@
 Update this at the end of every session and commit it, so either machine can pick up where the other left off.
 
 ## Status
-In progress. Plan approved, steps 1 to 9 of 10 built and tested. The hooks and the workbook are waiting for Siri's review.
+In progress. Plan approved, all 10 steps built and tested on the Mac. The hooks, workbook and insights are waiting for Siri's review.
 
 ## Done
 - Spec written (`BRIEF.md`) and project rules set (`CLAUDE.md`)
@@ -22,11 +22,13 @@ In progress. Plan approved, steps 1 to 9 of 10 built and tested. The hooks and t
 
 - Step 8: scores and the five-tab workbook for the 3 pilot institutions (`scanner/scoring.py`, `scanner/outputs.py`). 
 - Step 9: the workbook for all 25 institutions, with at most 4 people cards per account. 102 offline tests pass. Siri has not reviewed it yet. Findings are in `PLAN.md`.
+- Step 10: `output/INSIGHTS.md`, `output/WALKTHROUGH.md` and an `ai_workflow` tab. A fresh clone ran the pilot from an empty cache, and reproduced the full results from the saved cache. 103 offline tests pass.
 
 ## Next
 1. Siri reads a sample of the hooks in `output/hooks_for_review.csv`
 2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
-3. Siri reviews the workbook, then step 10 (walkthrough and clean-clone run)
+3. Siri reviews `output/INSIGHTS.md` and the workbook before the interview
+4. Run it on Cortana when Siri is back with it. It has never been run on Windows, and that isn't blocking anything
 
 To set up a machine: `python -m venv .venv`, install `requirements.txt` with that environment's Python, and fill in `.env`.
 To run the scanner so far: `python run_v0.py --pilot`. It sends new papers to Claude at about $0.007 each: the latest 7 days by default, or N papers with `--hooks N`. To reuse the saved results, run `python run_v0.py --as-of 2026-12-15 --hooks 1000`, with `--pilot` for only 3 institutions.
@@ -50,3 +52,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-16 | Mac | Wrote 1,000 hooks; found that iCloud was moving project files off the disk; widened the AI keywords |
 | 2026-12-16 | Mac | Built step 8: scores and the pilot workbook |
 | 2026-12-16 | Mac | Finished step 9: workbook for all 25 institutions |
+| 2026-12-16 | Mac | Finished step 10: insights, walkthrough and clean-clone runs |

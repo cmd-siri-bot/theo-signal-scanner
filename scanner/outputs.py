@@ -1,4 +1,4 @@
-"""Build the five tabs and save them as one workbook plus a CSV each."""
+"""Build the five tabs, plus the hand-checked AI tab, and save them as one workbook plus a CSV each."""
 
 import csv
 import re
@@ -246,6 +246,24 @@ def brief_rows(target: dict, account: dict, accounts: list, entry: dict, people:
     return rows
 
 
+def ai_workflow_rows(ranked: list, checked: list) -> list[dict]:
+    """People whose papers were checked by hand: AI or a proof assistant did part of the work, or they respond to it."""
+    rows = []
+    for item in checked:
+        for p in ranked:
+            paper = next((x for x in p["papers"] if x["arxiv_id"] == item["arxiv_id"]), None)
+            if paper:
+                rows.append({
+                    "group": item["group"], "name": p["name"], "institution": seat(p), "account": p["institution"],
+                    "likely_role_estimate": p["role"], "subfield": paper["scored_category"],
+                    "paper_title": paper["title"], "arxiv_link": paper["url"], "paper_date": paper["submitted"],
+                    "evidence": item["evidence"], "hook": paper["hook"], "person_score": p["person_score"],
+                    "overall_rank": p["overall_rank"], "needs_review": True, "source_url": paper["url"],
+                    "notes": "Group chosen by reading the abstract and comments; the evidence is a direct quote. "
+                             + person_notes(p)})
+    return rows
+
+
 def clean(value):
     return CONTROL.sub("", value) if isinstance(value, str) else value
 
@@ -297,4 +315,6 @@ def build(targets, accounts, entries, funding, recent, ranked, routes) -> dict:
     cards = choose_cards(ranked)
     tabs["people_cards"] = card_rows(cards)
     tabs["discovery_list"] = discovery_rows(choose_discovery(ranked, cards, places), places)
+    with (config.ROOT / "data" / "ai_workflow_papers.csv").open(encoding="utf-8", newline="") as file:
+        tabs["ai_workflow"] = ai_workflow_rows(ranked, list(csv.DictReader(file)))
     return {name: (list(dict.fromkeys(c for r in rows for c in r)) or ["notes"], rows) for name, rows in tabs.items()}

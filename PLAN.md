@@ -197,6 +197,14 @@ Run on 2026-12-16 with the 1,000 saved hook papers. It made no Claude calls.
 - **"Likely PI" is generous.** It needs only 10 years since a first paper and 30 works, so some senior postdocs get it.
 - **v1 idea:** count theory papers only, by arXiv category, so labs and large universities are compared fairly.
 
+### Found in step 10: what to present
+
+- **29 of the 1,000 papers say AI or Lean did part of the work,** and 9 more respond to results claimed by AI labs. Each was read and quoted in `data/ai_workflow_papers.csv`. They appear in a sixth tab, `ai_workflow`, which the brief didn't ask for. It doesn't change any score.
+- **Combinatorics has the highest rate** (9 of 143, against 20 of 857 elsewhere; one-sided Fisher p = 0.015), but the brief scores it lowest. The comparison was made after seeing the data, so treat it as a hint.
+- **The AI score is too broad.** Of the 75 papers flagged as mentioning AI, 29 used AI or Lean in the work.
+- **Two accounts are missing.** UCLA and Brown hold about half of the $4.5M in AI-for-math awards, but are covered only through IPAM and ICERM.
+- `output/INSIGHTS.md` holds the insights to present, and `output/WALKTHROUGH.md` holds the method and limits. Neither syncs.
+
 ## 3. Files
 
 ```

@@ -150,6 +150,15 @@ class OutputTest(unittest.TestCase):
             with (Path(folder) / "tab.csv").open(encoding="utf-8-sig", newline="") as file:
                 self.assertEqual(len(list(csv.DictReader(file))), 1)
 
+    def test_ai_workflow_lists_each_person_on_a_checked_paper(self):
+        items = [paper(1, ("I1", "Ann Bee", "A"), ("I2", "Cy Dee", "A")), paper(2, ("I3", "Eve Fox", "A"))]
+        ranked = ranked_people(items)
+        scoring.choose_cards(ranked)
+        rows = outputs.ai_workflow_rows(ranked, [{"arxiv_id": "2612.00001", "group": "lean", "evidence": "q"},
+                                                 {"arxiv_id": "9999.00001", "group": "ai", "evidence": "q"}])
+        self.assertEqual({r["name"] for r in rows}, {"Ann Bee", "Cy Dee"})
+        self.assertTrue(all(r["source_url"] and r["evidence"] for r in rows))
+
     def test_display_name(self):
         self.assertEqual(outputs.display_name("Mann, Robert B."), "Robert B. Mann")
 
