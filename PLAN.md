@@ -205,6 +205,19 @@ Run on 2026-12-16 with the 1,000 saved hook papers. It made no Claude calls.
 - **Two accounts are missing.** UCLA and Brown hold about half of the $4.5M in AI-for-math awards, but are covered only through IPAM and ICERM.
 - `output/INSIGHTS.md` holds the insights to present, and `output/WALKTHROUGH.md` holds the method and limits. Neither syncs.
 
+### Checked against Theo's own pages, 2026-12-16
+
+Sources: firstprinciples.com/theo, /solutions/academic, /solutions/national-labs, the 2026-10-16 launch post, and conjecture.firstprinciples.com/about.
+
+- **Confirmed:** verification, literature search and shared group knowledge are all real Theo uses. Heavy calculation is a fair signal, because Theo checks derivations step by step.
+- **Combinatorics is scored too low.** Theo Conjecture covers graph theory, hypergraphs and additive combinatorics. It also covers quantum information, quiver gauge theories and brane tilings.
+- **Missing uses:** computation (Python, SageMath, Wolfram) and conjecture generation.
+- **Mentioning AI is not the same as using it.** Only AI or Lean use in the work points to Theo's verification.
+- **Room to expand is too narrow.** It gives universities 0, but Theo's academic page says to start with one lab, group or department and expand.
+- **Group knowledge can't be seen in an abstract.** It leads Theo's academic pitch, so it needs another signal, such as group size or turnover.
+- **Lean is unclear.** The product page says it works now; the launch post says it is in development.
+- No scores were changed. A trial with combinatorics at 15 points, and AI points only for use in the work, replaced 10 of the 20 people cards.
+
 ## 3. Files
 
 ```
