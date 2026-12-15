@@ -155,6 +155,25 @@ Siri asked for 1,000 papers on 2026-12-15. The 7-day window held only 90, so hoo
 - **Length:** 137 hooks run over the 35-word limit, up to 44 words.
 - **The 5 blanks:** Claude added an extra closing brace. The code now removes it, and a rerun filled them in for $0.04, so all 1,000 are written.
 
+### Found in step 8: pilot scores
+
+Built on 2026-12-16 for Perimeter, MIT and KITP, from the 237 hook papers that have an author at one of them.
+
+| Rank | Account | Score | Points |
+| --- | --- | --- | --- |
+| 1 | MIT | 70.0 | 70.0 of 100 |
+| 2 | Perimeter | 57.6 | 46.1 of 80; grants not scored |
+| 3 | KITP | 32.9 | 32.9 of 100 |
+
+- **Scores are provisional.** Density, grants and AI interest are scaled against the best account in the run, so they will change with all 25.
+- **MIT takes 18 of the 20 people cards.** The account score is worth up to 25 points, and MIT has the most papers and AI mentions. The weights are the brief's and have not been tuned.
+- **IAIFI is shared.** Matthew Schwartz (Harvard) and Fabian Ruehle and James Halverson (Northeastern) are counted under MIT only through IAIFI. Their cards show the home university, with MIT as the account.
+- **AI shares from fewer than 20 abstracts are not scored.** Otherwise ICERM's 50%, from 6 papers, would set the scale for everyone.
+- **Conference grants** stay in the feed but don't count in the account score or the why-now override.
+- **Grants are matched to people** by name and institution, ignoring initials, and include co-investigators.
+- **"Most active groups" uses OpenAlex topics,** because the data has no group membership.
+- **Papers used:** `--hooks N` sets how many. Without it, a run uses the latest 7 days and sends any new papers to Claude.
+
 ## 3. Files
 
 ```

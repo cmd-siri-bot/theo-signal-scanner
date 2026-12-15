@@ -175,6 +175,17 @@ def keep_target_papers(client, papers: list, targets: list) -> tuple[list, dict]
         "kept": len(kept)}
 
 
+def only_at(papers: list, names: set) -> list[dict]:
+    """Keep papers, people and institution names for these targets only."""
+    kept = []
+    for paper in papers:
+        people = [{**p, "institutions": [i for i in p["institutions"] if i in names]}
+                  for p in paper["people"] if names & set(p["institutions"])]
+        if people:
+            kept.append({**paper, "people": people})
+    return kept
+
+
 def run(client, targets: list, windows) -> dict:
     """The latest 7 days. These are the papers the trigger feed uses."""
     first = windows.as_of - timedelta(days=2 * config.PAPER_DAYS - 1)

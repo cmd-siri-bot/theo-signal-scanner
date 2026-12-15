@@ -4,11 +4,11 @@ import argparse
 import sys
 from datetime import date
 
-from scanner import config, fp_people, grants, hooks, institutions, market_map, papers
+from scanner import config, fp_people, grants, hooks, institutions, market_map, outputs, papers, scoring
 from scanner.http_cache import BudgetExceeded, Client, FetchError
 
 
-def run(client, targets_wanted: list | None, windows, hook_limit: int) -> None:
+def run(client, targets_wanted: list | None, windows, hook_limit: int | None) -> None:
     targets = institutions.run(client)
     unsure = [t["institution"] for t in targets if t["match_confidence"] not in ("high", "confirmed")]
     print(f"Institutions: {len(targets) - len(unsure)} of {len(targets)} matched with high confidence")
@@ -20,16 +20,18 @@ def run(client, targets_wanted: list | None, windows, hook_limit: int) -> None:
         print(f"FirstPrinciples: {person['name']}: {person['confidence']}")
     for name in found["unlisted"]:
         print(f"  not on our list, but names FirstPrinciples on a paper: {name}")
+    coauthors, found_routes = found["coauthors"], found["routes"]
     print(f"Warm routes: {len(found['coauthors'])} co-authors, {len(found['routes'])} at target institutions")
 
     chosen = [t for t in targets if targets_wanted is None or t["institution"] in targets_wanted]
     print(f"Market map, {windows.market_start} to {windows.as_of}:")
-    for entry in market_map.run(client, chosen, windows):
+    entries = market_map.run(client, chosen, windows)
+    for entry in entries:
         total = next(r for r in entry["rows"] if r["subfield"] == market_map.ALL_SUBFIELDS)
         print(f"  {entry['counted_at']} ({entry['scope']}{', scored' if entry['scored'] else ''}): "
               f"{total['active_authors']} authors, {total['works']} papers, AI share {entry['ai']['ai_share']}")
 
-    recent = papers.run(client, chosen, windows)
+    recent = papers.run(client, targets, windows)
     print("arXiv papers found in OpenAlex, by submission day:")
     for day, (matched, total) in recent["rates"].items():
         inside = "  in window" if recent["start"] <= day <= recent["end"] else ""
@@ -45,18 +47,34 @@ def run(client, targets_wanted: list | None, windows, hook_limit: int) -> None:
         own = sum(t["scope"] == "own" for t in found)
         print(f"  {name}: {own} own, {len(found) - own} parent ({covered})")
 
-    if not hook_limit:
-        print("Hooks: none requested. Add --hooks N to write them.")
-        return
-    print(f"Looking for {hook_limit} papers to write hooks for:")
-    pool, first_day = papers.add_older(client, chosen, recent, hook_limit)
-    rows = hooks.run(client.settings, client.log, pool, hook_limit)
-    written = [r for r in rows if r["hook"]]
-    print(f"Hooks: {len(written)} written and {len(rows) - len(written)} left blank, "
+    names = {t["institution"] for t in chosen}
+    if hook_limit is None:
+        pool, first_day = recent["papers"], recent["start"]
+    else:
+        print(f"Looking for {hook_limit} papers across all targets:")
+        pool, first_day = papers.add_older(client, targets, recent, hook_limit)
+        pool = hooks.sample(pool, hook_limit)
+    pool = papers.only_at(pool, names)
+    rows = hooks.run(client.settings, client.log, pool, None)
+    written = sum(bool(r["hook"]) for r in rows)
+    print(f"Hooks: {written} written and {len(rows) - written} left blank, "
           f"from papers submitted {first_day} to {recent['end']}. All need review.")
-    if rows:
-        print(f"  ${sum(r['usd'] for r in rows) / len(rows):.4f} per paper")
+    if rows and targets_wanted is None:  # a pilot must not replace the full review file
         hooks.write_review(config.OUTPUT_DIR / "hooks_for_review.csv", rows, pool)
+
+    accounts = scoring.score_accounts(chosen, entries, funding, found_routes)
+    print("Account scores:")
+    for a in accounts:
+        print(f"  {a['rank']}. {a['institution']}: {a['account_score']} "
+              f"({a['raw_points']} of {a['points_available']} points)")
+    people = scoring.gather_people(pool, rows)
+    scoring.add_history(client, people, windows)
+    ranked = scoring.score_people(people, accounts, coauthors, funding["triggers"])
+    tabs = outputs.build(chosen, accounts, entries, funding, papers.only_at(recent["papers"], names), ranked,
+                         found_routes)
+    outputs.write_tabs(tabs)
+    print(f"Saved {config.OUTPUT_DIR / 'scanner_v0.xlsx'}: "
+          + ", ".join(f"{name} {len(rows)}" for name, (_, rows) in tabs.items()))
 
 
 def main() -> int:
@@ -66,11 +84,11 @@ def main() -> int:
     size.add_argument("--all", action="store_true", help="all 25 institutions (the default)")
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(),
                         help="count back from this date, YYYY-MM-DD (default: today)")
-    parser.add_argument("--hooks", type=int, default=0, metavar="N",
-                        help="write hooks for N papers, going back past 7 days if needed; "
-                             "this calls Claude, which costs money (default: 0)")
+    parser.add_argument("--hooks", type=int, default=None, metavar="N",
+                        help="use N papers for hooks and people, going back past 7 days if needed "
+                             "(default: the latest 7 days). New papers cost about $0.007 each")
     args = parser.parse_args()
-    if args.hooks < 0:
+    if args.hooks is not None and args.hooks < 0:
         parser.error("--hooks can't be negative")
 
     client = Client(config.load_settings())

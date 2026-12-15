@@ -20,18 +20,19 @@ In progress. Plan approved, steps 1 to 6 of 10 built and tested. Step 7 is built
 ## In progress
 - Step 7: Claude hooks (`scanner/hooks.py`). All 1,000 written by 2026-12-16, in `output/hooks_for_review.csv` on the Mac. 85 offline tests pass. Siri has not reviewed the hooks yet. Findings are in `PLAN.md`.
 
+- Step 8: scores and the five-tab workbook for the 3 pilot institutions (`scanner/scoring.py`, `scanner/outputs.py`). 99 offline tests pass. Siri has not reviewed the workbook yet.
+
 ## Next
 1. Siri reads a sample of the hooks in `output/hooks_for_review.csv`
 2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
-3. Step 8: scores and all five tabs for the pilot, then step 9 (all 25) and step 10 (walkthrough and clean-clone run)
+3. Siri reviews the pilot workbook, then step 9 (all 25) and step 10 (walkthrough and clean-clone run)
 
 To set up a machine: `python -m venv .venv`, install `requirements.txt` with that environment's Python, and fill in `.env`.
-To run the scanner so far: `python run_v0.py --pilot`. Claude is only called if you add `--hooks N`, which writes hooks for N papers and goes back past 7 days if it needs to.
+To run the scanner so far: `python run_v0.py --pilot`. It sends new papers to Claude at about $0.007 each: the latest 7 days by default, or N papers with `--hooks N`. To reuse the saved results, run `python run_v0.py --pilot --as-of 2026-12-15 --hooks 1000`.
 To run the tests: `python -m unittest discover -s tests -t .`
 
 ## Blockers and open questions
 - iCloud syncs `Documents` on the Mac and moved about 15,000 project files off the disk, which made runs hang. Siri is keeping the repo there, so the folder needs **Keep Downloaded** set in Finder. The files were downloaded again on 2026-12-16.
-- Leave conference grants out of the grant score? See "Found in step 6" in `PLAN.md`.
 - Optional: confirm the OpenAlex profiles of Mikelsons, Abram, Kani and Farquhar. To accept one, move its ID from `to_confirm` to `openalex_author_id` in `data/fp_researchers.csv` and set `confidence` to `confirmed`.
 - The code has not been run on Windows yet.
 
@@ -46,3 +47,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-15 | Mac | Finished step 5 after arXiv's limit cleared |
 | 2026-12-15 | Mac | Built step 7 and sent the first 10 papers to Claude |
 | 2026-12-16 | Mac | Wrote 1,000 hooks; found that iCloud was moving project files off the disk; widened the AI keywords |
+| 2026-12-16 | Mac | Built step 8: scores and the pilot workbook |

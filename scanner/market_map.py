@@ -61,6 +61,7 @@ def tag_works(works: list, openalex_id: str, terms=(), excluded=frozenset()) -> 
             "title": work["title"], "url": work["doi"] or work["id"], "date": work["publication_date"],
             "subfield": short_id(work["primary_topic"]["subfield"]["id"]),
             "topic": short_id(work["primary_topic"]["id"]),
+            "topic_name": work["primary_topic"].get("display_name", ""),
             "small": len(work["authorships"]) <= config.MAX_AUTHORS,
             "has_abstract": bool(work["abstract_inverted_index"]), "ai": mentions_ai(work), "authors": {}})
         paper["authors"].update(here)
