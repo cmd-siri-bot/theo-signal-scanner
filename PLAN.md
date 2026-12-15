@@ -82,6 +82,8 @@ Visitors to these institutes mostly publish under their home university. Decisio
 ### Found in step 3: warm routes are scarce
 
 - The five high-confidence FirstPrinciples people have 136 co-authors. Four of them are now at a target institution: Max Hübner (Harvard), David C. Del Rey Fernández and Stephen L. Smith (Waterloo), and Charbel Farhat (Stanford).
+- **Updated 2026-12-15:** Siri added Khashayar Khajavi and Rise Adhikari, which brings two more routes: Mandana Samiei and Wesley Chung (both McGill). That makes six routes from 142 co-authors.
+- Siri added Erin Mentuch Cooper as a program contact only. Abram, Kani, Farquhar and Mikelsons stay unconfirmed, and Christopher Stewart is left out.
 - Warm routes carry 15 points in both scores, so most accounts and people will get none. That is a real result, not missing data.
 - Confirming Marcin Abram, Nickvash Kani and Collin Farquhar would add more, including co-authors at the Institute for Advanced Study, Los Alamos and MIT.
 - OpenAlex counts MIT Lincoln Laboratory as part of MIT. Step 4 leaves it out.

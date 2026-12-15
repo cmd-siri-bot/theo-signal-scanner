@@ -6,7 +6,8 @@ affiliation, or if it shares an ORCID with a profile that does.
 
 Results go to data/fp_researchers.csv. To accept a profile from the to_confirm
 column, move its ID to openalex_author_id and set confidence to "confirmed".
-Later runs leave confirmed rows alone.
+Later runs leave confirmed rows alone. Use "contact only" for someone to know about
+whose papers should not create warm routes.
 """
 
 import csv
@@ -21,6 +22,7 @@ from scanner.openalex import API, fetch_all, short_id
 PEOPLE_PATH = config.DATA_DIR / "fp_researchers.csv"
 ADDED_COLUMNS = ["to_confirm", "evidence"]
 TRUSTED = ("high", "confirmed")
+SET_BY_HAND = ("confirmed", "contact only")
 
 AFFILIATION_QUERIES = ['"FirstPrinciples"', '"First Principles" Toronto']
 
@@ -76,7 +78,7 @@ def describe(profile: dict) -> str:
 
 def identify(row: dict, profiles: list, staff: list) -> dict:
     """Fill in one person's IDs, confidence and evidence."""
-    if row["confidence"] == "confirmed":
+    if row["confidence"] in SET_BY_HAND:
         return row
     key = name_key(row["name"])
     papers = [s for s in staff if name_key(s["name"]) == key and s["author_id"]]
@@ -179,7 +181,7 @@ def run(client, targets: list, path: Path = PEOPLE_PATH) -> dict:
     staff = staff_papers(client)
     rows = []
     for row in read_people(path):
-        profiles = [] if row["confidence"] == "confirmed" else client.get_json(API + "authors", {
+        profiles = [] if row["confidence"] in SET_BY_HAND else client.get_json(API + "authors", {
             "search": row["name"], "per_page": 100,
             "select": "id,display_name,orcid,works_count,affiliations,topics"})["results"]
         rows.append(identify(row, profiles, staff))

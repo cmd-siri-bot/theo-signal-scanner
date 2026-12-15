@@ -62,8 +62,13 @@ class IdentifyTest(unittest.TestCase):
         self.assertEqual([r["openalex_author_id"] for r in (one, two)], ["", ""])
 
     def test_confirmed_rows_are_not_touched(self):
-        row = person(confidence="confirmed", ids="A7")
-        self.assertEqual(identify(row, [], STAFF), row)
+        for confidence in ("confirmed", "contact only"):
+            row = person(confidence=confidence, ids="A7")
+            self.assertEqual(identify(row, [], STAFF), row)
+
+    def test_contact_only_gives_no_routes(self):
+        people = [person(confidence="contact only", ids="A1")]
+        self.assertEqual(coauthors(WorksClient({"A1": [work("W", ("A1", "Ann Bee"), ("B1", "Bo"))]}), people), {})
 
     def test_unlisted_staff(self):
         staff = STAFF + [{"name": n, "author_id": "A2", "title": "Paper"}
