@@ -189,7 +189,7 @@ Run on 2026-12-16 with the 1,000 saved hook papers. It made no Claude calls.
 | 16 | MIT | 49.9 | 7 |
 
 - **SLAC's first place is not a sales signal.** It has the highest AI share (21.5%), and its counts include experimental particle physics and optics. Its missing grant data is also rescaled away.
-- **Rescaling favors accounts with no grant data.** Eight of the top 11 have none. A gap is treated as if the account would have done as well on grants as on everything else.
+- **Rescaling favors accounts with no grant data.** Nine of the top 11 have none. A gap is treated as if the account would have done as well on grants as on everything else.
 - **Stanford is the most robust leader:** 1st on raw points, 2nd rescaled, and 3rd if grants are ignored for everyone.
 - **People cards cover 10 accounts,** with at most 4 each (`CARDS_PER_ACCOUNT`). The limit moved only one person out. Nobody's first account is Perimeter.
 - **No card has a warm route or a recent grant.** None of the six warm-route people had a paper in the pool. The two researchers with non-conference grants in the past 60 days (Ziquan Zhuang, Stanford; Aaron Calderon, Berkeley) didn't either, so they appear only in the trigger feed.
