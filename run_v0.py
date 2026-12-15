@@ -4,7 +4,7 @@ import argparse
 import sys
 from datetime import date
 
-from scanner import config, fp_people, institutions, market_map
+from scanner import config, fp_people, grants, institutions, market_map, papers
 from scanner.http_cache import BudgetExceeded, Client, FetchError
 
 
@@ -29,6 +29,22 @@ def run(client, targets_wanted: list | None, windows) -> None:
         print(f"  {entry['counted_at']} ({entry['scope']}{', scored' if entry['scored'] else ''}): "
               f"{total['active_authors']} authors, {total['works']} papers, AI share {entry['ai']['ai_share']}")
 
+    recent = papers.run(client, chosen, windows)
+    print("arXiv papers found in OpenAlex, by submission day:")
+    for day, (matched, total) in recent["rates"].items():
+        inside = "  in window" if recent["start"] <= day <= recent["end"] else ""
+        print(f"  {day}: {matched} of {total}{inside}")
+    print(f"Recent papers, {recent['start']} to {recent['end']}:")
+    for label, number in recent["counts"].items():
+        print(f"  {label}: {number}")
+
+    funding = grants.run(client, chosen, windows, {t["institution"] for t in targets})
+    print(f"Grants, {windows.grants_start} to {windows.as_of}:")
+    for name, covered in funding["coverage"].items():
+        found = [t for t in funding["triggers"] if t["institution"] == name]
+        own = sum(t["scope"] == "own" for t in found)
+        print(f"  {name}: {own} own, {len(found) - own} parent ({covered})")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -42,7 +58,7 @@ def main() -> int:
     client = Client(config.load_settings())
     try:
         run(client, config.PILOT_INSTITUTIONS if args.pilot else None, config.Windows(args.as_of))
-    except (BudgetExceeded, FetchError) as error:
+    except (BudgetExceeded, FetchError, ValueError) as error:
         print(f"Stopped: {error}", file=sys.stderr)
         return 1
     finally:

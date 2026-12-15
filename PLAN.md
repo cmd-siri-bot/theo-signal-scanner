@@ -107,6 +107,16 @@ Papers with 15 or fewer authors, 2025-12-15 to 2026-12-15:
 - **All-sizes counts are too low for big experiments,** because OpenAlex lists only the first 100 authors.
 - **Checks:** fetched records matched OpenAlex's totals. The printed affiliation matched for every scored author at Perimeter and KITP, and for over 99% at MIT.
 
+### Found in step 5: recent arXiv papers
+
+Measured on 2026-12-15 over 14 days of submissions (2,633 papers).
+
+- **OpenAlex runs about 5 days behind.** It had 99% of papers submitted 5 days earlier, 77% at 4 days, and none at 3 days or less. The code measures this on each run and ends the 7-day window on the latest day that is at least 90% covered.
+- **The window was 2026-12-04 to 2026-12-10.** Of 1,425 papers, 17 have an author at a pilot institution (20 people) and 90 have an author at any of the 25 targets (153 people).
+- **238 papers (17%) were dropped because OpenAlex lists no institution for them.** I couldn't estimate how many have target authors.
+- **arXiv limited our requests** (HTTP 429) even though calls were 3 seconds apart. The code now waits 1, 2 and then 4 minutes when that happens.
+- **Checks:** every matched paper's title and author count agree with arXiv, and all 20 pilot people list the target institution on their paper.
+
 ### Found in step 6: NSF grants, all targets
 
 Awards dated 2025-06-15 to 2026-12-15. Five were compared with NSF's public pages, and investigator, dates, amount and title all matched.

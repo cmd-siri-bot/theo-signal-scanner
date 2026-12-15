@@ -3,7 +3,7 @@
 Update this at the end of every session and commit it, so either machine can pick up where the other left off.
 
 ## Status
-In progress. Plan approved, steps 1 to 4 and 6 of 10 built and tested. Step 5 is waiting on arXiv, which limited our requests on 2026-12-15.
+In progress. Plan approved, steps 1 to 6 of 10 built and tested.
 
 ## Done
 - Spec written (`BRIEF.md`) and project rules set (`CLAUDE.md`)
@@ -14,12 +14,12 @@ In progress. Plan approved, steps 1 to 4 and 6 of 10 built and tested. Step 5 is
 - Step 2: all 25 institutions matched (`scanner/institutions.py`, results in `data/targets.csv`). 23 are high confidence. IPAM and ICERM have no ROR record, so they are found by affiliation text. Siri confirmed all 25 on 2026-12-15.
 - Step 3: FirstPrinciples people and co-authors (`scanner/fp_people.py`, results in `data/fp_researchers.csv`). Siri reviewed the list on 2026-12-15: 7 people are used, giving 6 warm routes.
 - Step 4: market map for the 3 pilot institutions (`scanner/market_map.py`). Results are in `PLAN.md`; the spreadsheet tab comes in step 8. 50 offline tests pass.
-- Step 6: NSF grants for all US targets (`scanner/grants.py`). Five awards were compared with nsf.gov and matched. `data/nserc_manual.csv` has its headers. It is connected to `run_v0.py` together with step 5.
+- Step 5: recent arXiv papers (`scanner/papers.py`). 17 papers for the pilot and 90 for all 25 targets, submitted 2026-12-04 to 2026-12-10. 72 offline tests pass.
+- Step 6: NSF grants for all US targets (`scanner/grants.py`). Five awards were compared with nsf.gov and matched. `data/nserc_manual.csv` has its headers.
 
 ## Next
-1. Finish step 5: recent arXiv papers for the pilot (`scanner/papers.py`)
-2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
-3. Step 7: Claude hooks, starting with 10 papers for Siri to read
+1. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
+2. Step 7: Claude hooks, starting with 10 papers for Siri to read
 
 To set up a machine: `python -m venv .venv`, install `requirements.txt` with that environment's Python, and fill in `.env`.
 To run the scanner so far: `python run_v0.py --pilot`
@@ -38,3 +38,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-15 | Mac | Siri confirmed the institution matches; built and tested step 3 |
 | 2026-12-15 | Mac | Built and tested step 4 on the pilot |
 | 2026-12-15 | Mac | Siri reviewed the FirstPrinciples list; built and tested step 6 |
+| 2026-12-15 | Mac | Finished step 5 after arXiv's limit cleared |

@@ -132,6 +132,12 @@ class ClientTest(unittest.TestCase):
         self.assertIn(40, self.time.slept)
         self.assertEqual(client.log.calls, {"api.nsf.gov": 3})
 
+    def test_arxiv_gets_long_waits_after_too_many_requests(self):
+        client = self.client(FakeResponse("", 429), FakeResponse("", 429), FakeResponse("ok"))
+        self.assertEqual(client.get_text(ARXIV), "ok")
+        self.assertIn(60, self.time.slept)
+        self.assertIn(120, self.time.slept)
+
     def test_errors_are_not_cached(self):
         with self.assertRaises(FetchError) as caught:
             self.client(FakeResponse({}, 404)).get_json(OA)
@@ -149,6 +155,13 @@ class ClientTest(unittest.TestCase):
         path.parent.mkdir(parents=True)
         path.write_text('{"body": ', encoding="utf-8")
         self.assertEqual(client.get_json(OA), {"ok": 1})
+
+    def test_forget_fetches_again(self):
+        client = self.client(FakeResponse({"n": 1}), FakeResponse({"n": 2}))
+        client.get_json(OA, {"a": 1})
+        client.forget(OA, {"a": 1})
+        client.forget(OA, {"a": 1})  # nothing saved is fine
+        self.assertEqual(client.get_json(OA, {"a": 1}), {"n": 2})
 
     def test_missing_key_stops_before_any_request(self):
         with self.assertRaisesRegex(FetchError, "OPENALEX_API_KEY"):

@@ -79,6 +79,9 @@ SHOWN_UNITS = {
         "I4210160315": "NSF AI Institute for Artificial Intelligence and Fundamental Interactions"},
 }
 
+PAPER_DAYS = 7  # length of the recent-papers window
+MIN_MATCH_RATE = 0.9  # the window ends on the latest day OpenAlex covers this well
+
 MIN_ABSTRACTS = 20  # below this, an AI-interest share is flagged as a small sample
 
 # "Lean" alone is an ordinary word, and "LLM" in string theory usually means

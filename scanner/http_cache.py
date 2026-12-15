@@ -27,6 +27,7 @@ PHONE_RE = re.compile(r"(?<![\w/.-])(?:\+?1[-. ]?)?(?:\(\d{3}\) ?|\d{3}[-. ])\d{
 
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 MAX_ATTEMPTS = 4
+SLOW_DOWN_WAIT = 60  # first wait after a strict host says we are calling too often
 MAX_WAIT = 310  # new OpenAlex accounts are paced in 5-minute blocks
 
 
@@ -143,6 +144,10 @@ class Client:
     def get_text(self, url: str, params: dict | None = None) -> str:
         return self._get(url, params, as_json=False)
 
+    def forget(self, url: str, params: dict | None = None) -> None:
+        """Drop a saved response that turned out to be bad, so it is fetched again."""
+        self.cache_path(build_url(url, params)).unlink(missing_ok=True)
+
     def cache_path(self, full_url: str) -> Path:
         digest = hashlib.sha256(full_url.encode("utf-8")).hexdigest()
         return self.cache_dir / urlsplit(full_url).netloc / f"{digest}.json"
@@ -219,6 +224,8 @@ class Client:
             self.log.add_call(host, self._cost(host, response))
 
             wait = 2.0 ** attempt
+            if response is not None and response.status_code == 429 and host in config.MIN_INTERVAL:
+                wait = SLOW_DOWN_WAIT * 2.0 ** (attempt - 1)
             if response is not None:
                 status = response.status_code
                 if status == 200:
