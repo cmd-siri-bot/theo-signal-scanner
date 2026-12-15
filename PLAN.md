@@ -16,7 +16,7 @@ If you approve without comment, I'll build the recommended option.
 | 4 | **How do we score accounts NSF can't cover?** Canadian accounts have no NSF data here. DOE labs and Flatiron are mainly funded elsewhere. All would lose up to 20 points for missing data. | Leave the grant score blank, rescale the score to the points available, and show both raw and rescaled scores. Fill in NSERC by hand for the top 5 Canadian accounts. |
 | 5 | **What does "research density" mean?** Raw volume favours big universities: MIT has 2,083 works and Perimeter 572. | Score on distinct active authors, on a log scale. Also show works and works per author. |
 | 6 | **Who gets the 10 "room to expand" points?** `targets.csv` has no field for this, and the notes don't settle it. | 10 points if `type` is `institute` or the notes mention a department, division, theory group or thematic program. You can override it per account. |
-| 7 | **Is Randy Davila staff?** Our file says no, but arXiv 2608.04040 lists "First Principles, Toronto" as one of his affiliations. | Keep him as a network signal only, worth no warm-route points, until you confirm. |
+| 7 | **Is Randy Davila staff?** | **Answered 2026-12-15:** yes, Member of Technical Staff. His co-authors can count as warm routes once his OpenAlex IDs are confirmed in step 3. |
 | 8 | **Should we send your email to arXiv and NSF?** `.env.example` has a `CONTACT_EMAIL` for the User-Agent. | Send no email unless you fill it in. |
 
 **Needed from you before the pilot:** a `.env` with your OpenAlex key, Anthropic key and `CLAUDE_MODEL`. There is no `.env` on this Mac yet.
@@ -61,6 +61,23 @@ I'll also fill in the missing parents for CRM and PIMS. PIMS spans several unive
 - Results cover all sciences: Princeton's 93 awards include marine geology. I'll filter by NSF division and program, and log what gets excluded.
 - Start dates can be in the future. The 60-day trigger will use the award date, and the feed will show both dates.
 - IPAM and ICERM awards should appear under UCLA and Brown, so I'll search for those two by name.
+
+### Found in step 2: program institutes have almost no papers of their own
+
+Papers in our seven subfields over the past 12 months:
+
+| Institute | Own papers | Host university |
+| --- | --- | --- |
+| IPAM | 0 | 756 |
+| PIMS | 1 | 535 |
+| SLMath | 4 | none |
+| ICERM | 6 | 430 |
+| Fields Institute | 13 | 838 |
+| CRM | 31 | 297 |
+
+Visitors to these institutes mostly publish under their home university. Decision 3 (score on own papers) will therefore rank them low whatever their real value.
+
+**Open question for Siri:** `targets.csv` lists CRM and PIMS as type `university`. Should they be scored as Université de Montréal and UBC instead, with the institute shown separately? Recommended: yes. Until you decide, they stay matched to the institute as approved.
 
 ## 3. Files
 
