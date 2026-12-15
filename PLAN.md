@@ -77,7 +77,14 @@ Papers in our seven subfields over the past 12 months:
 
 Visitors to these institutes mostly publish under their home university. Decision 3 (score on own papers) will therefore rank them low whatever their real value.
 
-**Open question for Siri:** `targets.csv` lists CRM and PIMS as type `university`. Should they be scored as Université de Montréal and UBC instead, with the institute shown separately? Recommended: yes. Until you decide, they stay matched to the institute as approved.
+**Decided 2026-12-15:** CRM and PIMS are scored as Université de Montréal and UBC (`score_on = parent` in `targets.csv`), with the institute's numbers in separate columns. Every other institute is still scored on its own papers.
+
+### Found in step 3: warm routes are scarce
+
+- The five high-confidence FirstPrinciples people have 136 co-authors. Four of them are now at a target institution: Max Hübner (Harvard), David C. Del Rey Fernández and Stephen L. Smith (Waterloo), and Charbel Farhat (Stanford).
+- Warm routes carry 15 points in both scores, so most accounts and people will get none. That is a real result, not missing data.
+- Confirming Marcin Abram, Nickvash Kani and Collin Farquhar would add more, including co-authors at the Institute for Advanced Study, Los Alamos and MIT.
+- OpenAlex counts MIT Lincoln Laboratory as part of MIT. Step 4 should check how much that inflates MIT's numbers.
 
 ## 3. Files
 

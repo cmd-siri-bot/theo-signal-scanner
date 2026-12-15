@@ -1,11 +1,11 @@
-name,role_at_firstprinciples,openalex_author_id,confidence,notes
-Xingyang Yu,Theoretical physicist,,,
-Gatis Mikelsons,"Member of Technical Staff, Research",,,PhD
-Marcin Abram,Member of Technical Staff,,,
-Alexander Tessier,"AI-for-science R&D leader (physics, math)",,,
-Moinul Hossain Rahat,AI research scientist and team lead,,,PhD physics
-Christopher Stewart,"Member of Technical Staff, AI Physicist",,,Two FirstPrinciples staff share this name; confirm which one publishes
-Shaghayegh Sadeghi,AI research scientist,,,PhD
-Nickvash Kani,Lead data scientist,,,
-Collin Farquhar,"LLM training, quantum computing",,,
-Randy Davila,Member of Technical Staff,,,"Staff role confirmed by Siri 2026-12-15; author of arXiv 2608.04040, which FirstPrinciples cites Theo as contributing to; OpenAlex splits him across several profiles"
+name,role_at_firstprinciples,openalex_author_id,confidence,notes,to_confirm,evidence
+Xingyang Yu,Theoretical physicist,A5005344298|A5074915819|A5135645516|A5162705147|A5166876293,high,,A5129403695 (1 works; Virginia Tech); A5133836484 (1 works; Virginia Tech),"5 paper(s) list FirstPrinciples, e.g. de Sitter Instability from the Observer's Perspective"
+Gatis Mikelsons,"Member of Technical Staff, Research",,medium,PhD,"A5035519999 (5 works; University of Oxford, The Alan Turing Institute)",Only profile with this name; no paper lists FirstPrinciples
+Marcin Abram,Member of Technical Staff,,medium,,"A5000972553 (19 works; University of Southern California, Jagiellonian University)",Only profile with this name; no paper lists FirstPrinciples
+Alexander Tessier,"AI-for-science R&D leader (physics, math)",A5082190233,high,,,"2 paper(s) list FirstPrinciples, e.g. CITECHECK: Retrieval-Grounded Detection of LLM Citation Hallucinations in Scientific Text"
+Moinul Hossain Rahat,AI research scientist and team lead,A5074069195,high,PhD physics,,"1 paper(s) list FirstPrinciples, e.g. Post-inflationary enhancement of vector dark matter production"
+Christopher Stewart,"Member of Technical Staff, AI Physicist",,low,Two FirstPrinciples staff share this name; confirm which one publishes,"A5010966641 (131 works; The Ohio State University, Carnegie Mellon University); A5102925342 (10 works; UCB Pharma (Belgium), University of California, Berkeley); A5165961610 (1 works; no institution); A5155379049 (1 works; no institution); A5147072978 (1 works; no institution)",22 profiles share this name; no paper lists FirstPrinciples
+Shaghayegh Sadeghi,AI research scientist,A5012758415,high,PhD,,"2 paper(s) list FirstPrinciples, e.g. CITECHECK: Retrieval-Grounded Detection of LLM Citation Hallucinations in Scientific Text"
+Nickvash Kani,Lead data scientist,,medium,,"A5021129244 (37 works; Amazon (United States), University of Illinois Urbana-Champaign)",Only profile with this name; no paper lists FirstPrinciples
+Collin Farquhar,"LLM training, quantum computing",,low,,"A5030524416 (4 works; ANDRO (United States), College of Saint Rose); A5079946368 (3 works; Zapata (United States))",2 profiles share this name; no paper lists FirstPrinciples
+Randy Davila,Member of Technical Staff,A5017611853|A5100030035,high,"Staff role confirmed by Siri 2026-12-15; author of arXiv 2608.04040, which FirstPrinciples cites Theo as contributing to; OpenAlex splits him across several profiles",,"4 paper(s) list FirstPrinciples, e.g. Geometry-Only CSL/DP Ratios and the Nonuniqueness of Decoherence Kernels"

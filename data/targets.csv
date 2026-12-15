@@ -1,26 +1,26 @@
-institution,country,type,proposed_tier,ror_id,parent_institution,parent_ror_id,competing_program,notes,openalex_id,parent_openalex_id,affiliation_search,match_confidence,match_notes
-Perimeter Institute for Theoretical Physics,CA,institute,1,https://ror.org/013m0ej23,,,,Waterloo; 150+ resident researchers; quantum information is one of 9 research areas,I183974707,,,high,
-Fields Institute,CA,institute,1,https://ror.org/03zzj3f20,University of Toronto,https://ror.org/03dbr7087,,Math institute; thematic programs,I9267121,I185261750,,high,
-University of Waterloo,CA,university,1,https://ror.org/01aff2v68,,,,,I151746483,,,high,
-University of Toronto,CA,university,1,https://ror.org/03dbr7087,,,,,I185261750,,,high,
-McGill University,CA,university,2,https://ror.org/01pxwe438,,,,,I5023651,,,high,
-Université de Montréal (CRM),CA,university,2,https://ror.org/03czdsq06,Université de Montréal,https://ror.org/0161xgx34,,Centre de recherches mathématiques,I4405269201,I70931966,,high,
-University of British Columbia (PIMS),CA,university,2,https://ror.org/04w49dw51,University of British Columbia,https://ror.org/03rmrcq20,,Pacific Institute for the Mathematical Sciences,I2802850869,I141945490,,high,PIMS spans several universities; UBC is its host here; ROR does not list this parent
-TRIUMF,CA,national_lab,3,https://ror.org/03kgj4539,,,,Canada's particle accelerator centre; has a theory department,I1304378839,,,high,
-Institute for Advanced Study,US,institute,2,https://ror.org/00f809463,,,DeepMind AI for Math Initiative,Partner in Google DeepMind initiative; position alongside,I40036882,,,high,
-SLMath (Simons Laufer Mathematical Sciences Institute),US,institute,2,https://ror.org/05hs5r386,,,,Berkeley,I73544541,,,high,"ROR still uses SLMath's old name, Mathematical Sciences Research Institute"
-IPAM,US,institute,2,,University of California Los Angeles,https://ror.org/046rm7j60,,,,I161318765,Institute for Pure and Applied Mathematics,medium,No ROR record; found by affiliation text at the parent institution
-ICERM,US,institute,2,,Brown University,https://ror.org/05gq02987,,,,I27804330,"Institute for Computational and Experimental Research in Mathematics|ICERM, Brown University",medium,No ROR record; found by affiliation text at the parent institution
-Kavli Institute for Theoretical Physics,US,institute,2,https://ror.org/02yt0vw44,University of California Santa Barbara,https://ror.org/02t274463,,,I4405259940,I154570441,,high,
-Simons Center for Geometry and Physics,US,institute,2,https://ror.org/023dm3d04,Stony Brook University,https://ror.org/05qghxh33,,,I4210115202,I59553526,,high,ROR does not list this parent
-Flatiron Institute,US,institute,2,https://ror.org/00sekdz59,,,,,I4387153999,,,high,
-Massachusetts Institute of Technology (IAIFI),US,university,1,https://ror.org/042nb2s44,,,,IAIFI: NSF AI institute for AI and fundamental interactions; existing link via FirstPrinciples YouTube talks,I63966007,,,high,
-Harvard University,US,university,3,https://ror.org/03vek6s52,,,,,I136199984,,,high,
-Princeton University,US,university,3,https://ror.org/00hx57361,,,,,I20089843,,,high,
-Stanford University,US,university,3,https://ror.org/00f54p054,,,,,I97018004,,,high,
-California Institute of Technology,US,university,3,https://ror.org/05dxps055,,,,,I122411786,,,high,
-University of California Berkeley,US,university,3,https://ror.org/01an7q238,,,DeepMind AI for Math Initiative (Simons Institute),Simons Institute for the Theory of Computing is a DeepMind partner,I95457486,,,high,
-Fermi National Accelerator Laboratory,US,national_lab,3,https://ror.org/020hgte69,,,,DOE; theory group,I1314696892,,,high,
-SLAC National Accelerator Laboratory,US,national_lab,3,https://ror.org/05gzmn429,,,,DOE; theory group,I2801935854,,,high,
-Brookhaven National Laboratory,US,national_lab,3,https://ror.org/02ex6cf31,,,,DOE; theory group,I200870766,,,high,
-Los Alamos National Laboratory,US,national_lab,3,https://ror.org/01e41cf67,,,,DOE; theoretical division,I1343871089,,,high,
+institution,country,type,proposed_tier,ror_id,parent_institution,parent_ror_id,competing_program,notes,openalex_id,parent_openalex_id,affiliation_search,score_on,match_confidence,match_notes
+Perimeter Institute for Theoretical Physics,CA,institute,1,https://ror.org/013m0ej23,,,,Waterloo; 150+ resident researchers; quantum information is one of 9 research areas,I183974707,,,own,confirmed,
+Fields Institute,CA,institute,1,https://ror.org/03zzj3f20,University of Toronto,https://ror.org/03dbr7087,,Math institute; thematic programs,I9267121,I185261750,,own,confirmed,
+University of Waterloo,CA,university,1,https://ror.org/01aff2v68,,,,,I151746483,,,own,confirmed,
+University of Toronto,CA,university,1,https://ror.org/03dbr7087,,,,,I185261750,,,own,confirmed,
+McGill University,CA,university,2,https://ror.org/01pxwe438,,,,,I5023651,,,own,confirmed,
+Université de Montréal (CRM),CA,university,2,https://ror.org/03czdsq06,Université de Montréal,https://ror.org/0161xgx34,,Centre de recherches mathématiques,I4405269201,I70931966,,parent,confirmed,
+University of British Columbia (PIMS),CA,university,2,https://ror.org/04w49dw51,University of British Columbia,https://ror.org/03rmrcq20,,Pacific Institute for the Mathematical Sciences,I2802850869,I141945490,,parent,confirmed,PIMS spans several universities; UBC is its host here; ROR does not list this parent
+TRIUMF,CA,national_lab,3,https://ror.org/03kgj4539,,,,Canada's particle accelerator centre; has a theory department,I1304378839,,,own,confirmed,
+Institute for Advanced Study,US,institute,2,https://ror.org/00f809463,,,DeepMind AI for Math Initiative,Partner in Google DeepMind initiative; position alongside,I40036882,,,own,confirmed,
+SLMath (Simons Laufer Mathematical Sciences Institute),US,institute,2,https://ror.org/05hs5r386,,,,Berkeley,I73544541,,,own,confirmed,"ROR still uses SLMath's old name, Mathematical Sciences Research Institute"
+IPAM,US,institute,2,,University of California Los Angeles,https://ror.org/046rm7j60,,,,I161318765,Institute for Pure and Applied Mathematics,own,confirmed,No ROR record; found by affiliation text at the parent institution
+ICERM,US,institute,2,,Brown University,https://ror.org/05gq02987,,,,I27804330,"Institute for Computational and Experimental Research in Mathematics|ICERM, Brown University",own,confirmed,No ROR record; found by affiliation text at the parent institution
+Kavli Institute for Theoretical Physics,US,institute,2,https://ror.org/02yt0vw44,University of California Santa Barbara,https://ror.org/02t274463,,,I4405259940,I154570441,,own,confirmed,
+Simons Center for Geometry and Physics,US,institute,2,https://ror.org/023dm3d04,Stony Brook University,https://ror.org/05qghxh33,,,I4210115202,I59553526,,own,confirmed,ROR does not list this parent
+Flatiron Institute,US,institute,2,https://ror.org/00sekdz59,,,,,I4387153999,,,own,confirmed,
+Massachusetts Institute of Technology (IAIFI),US,university,1,https://ror.org/042nb2s44,,,,IAIFI: NSF AI institute for AI and fundamental interactions; existing link via FirstPrinciples YouTube talks,I63966007,,,own,confirmed,
+Harvard University,US,university,3,https://ror.org/03vek6s52,,,,,I136199984,,,own,confirmed,
+Princeton University,US,university,3,https://ror.org/00hx57361,,,,,I20089843,,,own,confirmed,
+Stanford University,US,university,3,https://ror.org/00f54p054,,,,,I97018004,,,own,confirmed,
+California Institute of Technology,US,university,3,https://ror.org/05dxps055,,,,,I122411786,,,own,confirmed,
+University of California Berkeley,US,university,3,https://ror.org/01an7q238,,,DeepMind AI for Math Initiative (Simons Institute),Simons Institute for the Theory of Computing is a DeepMind partner,I95457486,,,own,confirmed,
+Fermi National Accelerator Laboratory,US,national_lab,3,https://ror.org/020hgte69,,,,DOE; theory group,I1314696892,,,own,confirmed,
+SLAC National Accelerator Laboratory,US,national_lab,3,https://ror.org/05gzmn429,,,,DOE; theory group,I2801935854,,,own,confirmed,
+Brookhaven National Laboratory,US,national_lab,3,https://ror.org/02ex6cf31,,,,DOE; theory group,I200870766,,,own,confirmed,
+Los Alamos National Laboratory,US,national_lab,3,https://ror.org/01e41cf67,,,,DOE; theoretical division,I1343871089,,,own,confirmed,

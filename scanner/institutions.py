@@ -17,9 +17,10 @@ from scanner.http_cache import FetchError
 ROR_URL = "https://api.ror.org/v2/organizations"
 OPENALEX_URL = "https://api.openalex.org/institutions/ror:"
 TARGETS_PATH = config.DATA_DIR / "targets.csv"
-ADDED_COLUMNS = ["openalex_id", "parent_openalex_id", "affiliation_search", "match_confidence", "match_notes"]
+ADDED_COLUMNS = ["openalex_id", "parent_openalex_id", "affiliation_search", "score_on", "match_confidence", "match_notes"]
 
-# Targets whose name in targets.csv is not the name to look up.
+# Targets whose name in targets.csv is not the name to look up. Accounts are scored on
+# their own works unless score_on is "parent"; both sets of numbers are always shown.
 LOOKUP = {
     "SLMath (Simons Laufer Mathematical Sciences Institute)": {
         "name": "Mathematical Sciences Research Institute",
@@ -28,10 +29,12 @@ LOOKUP = {
     "Université de Montréal (CRM)": {
         "name": "Centre de recherches mathématiques",
         "parent": "Université de Montréal",
+        "score_on": "parent",
     },
     "University of British Columbia (PIMS)": {
         "name": "Pacific Institute for the Mathematical Sciences",
         "parent": "University of British Columbia",
+        "score_on": "parent",
         "note": "PIMS spans several universities; UBC is its host here",
     },
 }
@@ -154,6 +157,7 @@ def resolve(client, row: dict) -> dict:
         "openalex_id": openalex_id,
         "parent_openalex_id": parent_openalex_id,
         "affiliation_search": search,
+        "score_on": lookup.get("score_on", "own"),
         "match_confidence": confidence,
         "match_notes": "; ".join(n for n in notes if n),
     }

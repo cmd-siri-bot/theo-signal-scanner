@@ -69,6 +69,7 @@ class ResolveTest(unittest.TestCase):
         row = resolve(client, target("Université de Montréal (CRM)", "CA"))
         self.assertEqual((row["openalex_id"], row["parent_openalex_id"]), ("Icrm", "Iudem"))
         self.assertEqual(row["parent_institution"], "Université de Montréal")
+        self.assertEqual(row["score_on"], "parent")
         self.assertEqual((row["match_confidence"], row["match_notes"], row["notes"]), ("high", "", "keep me"))
 
     def test_institute_without_ror_is_left_blank_with_a_reason(self):
@@ -77,7 +78,7 @@ class ResolveTest(unittest.TestCase):
         self.assertEqual((row["ror_id"], row["openalex_id"], row["parent_openalex_id"]), ("", "", "Ibrown"))
         self.assertIn("ICERM, Brown University", row["affiliation_search"])
         self.assertIn("No ROR record", row["match_notes"])
-        self.assertEqual(row["match_confidence"], "medium")
+        self.assertEqual((row["match_confidence"], row["score_on"]), ("medium", "own"))
 
     def test_gaps_are_noted(self):
         client = FakeClient({"Alpha": [org("a", "Alpha")], "Beta": [org("b", "Beta")]}, missing=["a"])
