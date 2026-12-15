@@ -105,6 +105,12 @@ DEFAULT_INTERVAL = 0.25
 # Stop well before OpenAlex's free $1 a day runs out.
 OPENALEX_DAILY_STOP_USD = 0.80
 
+# US dollars per million tokens, (input, output), from platform.claude.com on 2026-12-15.
+CLAUDE_PRICES = {
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+}
+
 
 def months_before(day: date, months: int) -> date:
     """Go back whole calendar months, clamping to the end of short months."""

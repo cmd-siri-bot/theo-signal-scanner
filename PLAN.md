@@ -131,6 +131,18 @@ Awards dated 2025-06-15 to 2026-12-15. Five were compared with NSF's public page
 
 **Open question for step 8:** the plan scores grants by number of awards, so a $20K conference grant counts as much as IAIFI's $24.9M. Recommended: leave conference grants out of the score but keep them in the trigger feed.
 
+### Found in step 7: the first 10 hooks
+
+Sent on 2026-12-15 with `claude-sonnet-5-5` at high effort, taking papers from each arXiv category in turn. Claude Code checked each hook against its abstract. No specialist has read them.
+
+- **Cost:** $0.0592 for 10, or about $0.006 each. That projects to about $0.10 for the 17 pilot papers and $0.53 for all 90.
+- **Qualifiers dropped in two hooks:** 2612.07949 leaves out "on the same damping ladder", and 2612.10036 leaves out "under regularity assumptions".
+- **Too technical:** most hooks stay close to the abstract's wording, so they are less plain than the brief asks for.
+- **Narrow ratings:** heavy calculation came out as 1 for six papers and 2 for four, with no 0 or 3.
+- **Theo fit leans one way:** 7 verification, 3 literature mapping, 0 group memory. An abstract rarely says how a group works, so group memory may never be chosen.
+- **AI mentions:** 2 of 10, both correct. 2612.12420 explains an AI-driven result, and 2612.14103 uses Lean 4.
+- **Formatting:** one answer had a stray brace. New answers with unbalanced braces are now retried.
+
 ## 3. Files
 
 ```

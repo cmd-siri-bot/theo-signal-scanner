@@ -3,7 +3,7 @@
 Update this at the end of every session and commit it, so either machine can pick up where the other left off.
 
 ## Status
-In progress. Plan approved, steps 1 to 6 of 10 built and tested.
+In progress. Plan approved, steps 1 to 6 of 10 built and tested. Step 7 is built, and its first 10 hooks are waiting for Siri's review.
 
 ## Done
 - Spec written (`BRIEF.md`) and project rules set (`CLAUDE.md`)
@@ -17,12 +17,16 @@ In progress. Plan approved, steps 1 to 6 of 10 built and tested.
 - Step 5: recent arXiv papers (`scanner/papers.py`). 17 papers for the pilot and 90 for all 25 targets, submitted 2026-12-04 to 2026-12-10. 72 offline tests pass.
 - Step 6: NSF grants for all US targets (`scanner/grants.py`). Five awards were compared with nsf.gov and matched. `data/nserc_manual.csv` has its headers.
 
+## In progress
+- Step 7: Claude hooks (`scanner/hooks.py`). 10 of the 17 pilot papers sent on 2026-12-15 for $0.06. 80 offline tests pass. Siri has not reviewed the hooks yet, so the rest have not been sent. Problems found so far are under "Found in step 7" in `PLAN.md`.
+
 ## Next
-1. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
-2. Step 7: Claude hooks, starting with 10 papers for Siri to read
+1. Siri reads the 10 hooks, then the prompt is adjusted and the same 10 are rerun
+2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
+3. Step 8: scores and all five tabs for the pilot
 
 To set up a machine: `python -m venv .venv`, install `requirements.txt` with that environment's Python, and fill in `.env`.
-To run the scanner so far: `python run_v0.py --pilot`
+To run the scanner so far: `python run_v0.py --pilot`. Claude is only called if you add `--hooks N`, which sends at most N papers.
 To run the tests: `python -m unittest discover -s tests -t .`
 
 ## Blockers and open questions
@@ -39,3 +43,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-15 | Mac | Built and tested step 4 on the pilot |
 | 2026-12-15 | Mac | Siri reviewed the FirstPrinciples list; built and tested step 6 |
 | 2026-12-15 | Mac | Finished step 5 after arXiv's limit cleared |
+| 2026-12-15 | Mac | Built step 7 and sent the first 10 papers to Claude |

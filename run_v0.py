@@ -4,11 +4,11 @@ import argparse
 import sys
 from datetime import date
 
-from scanner import config, fp_people, grants, institutions, market_map, papers
+from scanner import config, fp_people, grants, hooks, institutions, market_map, papers
 from scanner.http_cache import BudgetExceeded, Client, FetchError
 
 
-def run(client, targets_wanted: list | None, windows) -> None:
+def run(client, targets_wanted: list | None, windows, hook_limit: int) -> None:
     targets = institutions.run(client)
     unsure = [t["institution"] for t in targets if t["match_confidence"] not in ("high", "confirmed")]
     print(f"Institutions: {len(targets) - len(unsure)} of {len(targets)} matched with high confidence")
@@ -45,6 +45,14 @@ def run(client, targets_wanted: list | None, windows) -> None:
         own = sum(t["scope"] == "own" for t in found)
         print(f"  {name}: {own} own, {len(found) - own} parent ({covered})")
 
+    rows = hooks.run(client.settings, client.log, recent["papers"], hook_limit)
+    written = [r for r in rows if r["hook"]]
+    print(f"Hooks: {len(written)} written, {len(rows) - len(written)} left blank, "
+          f"{len(recent['papers']) - len(rows)} papers not sent. All need review.")
+    if rows:
+        each = sum(r["usd"] for r in rows) / len(rows)
+        print(f"  ${each:.4f} per paper, so about ${each * len(recent['papers']):.2f} for all {len(recent['papers'])}")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -53,11 +61,16 @@ def main() -> int:
     size.add_argument("--all", action="store_true", help="all 25 institutions (the default)")
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(),
                         help="count back from this date, YYYY-MM-DD (default: today)")
+    parser.add_argument("--hooks", type=int, default=0, metavar="N",
+                        help="send at most N papers to Claude, which costs money (default: 0)")
     args = parser.parse_args()
+    if args.hooks < 0:
+        parser.error("--hooks can't be negative")
 
     client = Client(config.load_settings())
     try:
-        run(client, config.PILOT_INSTITUTIONS if args.pilot else None, config.Windows(args.as_of))
+        run(client, config.PILOT_INSTITUTIONS if args.pilot else None, config.Windows(args.as_of),
+            args.hooks)
     except (BudgetExceeded, FetchError, ValueError) as error:
         print(f"Stopped: {error}", file=sys.stderr)
         return 1
