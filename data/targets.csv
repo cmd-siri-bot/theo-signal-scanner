@@ -1,0 +1,26 @@
+institution,country,type,proposed_tier,ror_id,parent_institution,parent_ror_id,competing_program,notes
+Perimeter Institute for Theoretical Physics,CA,institute,1,,,,,Waterloo; 150+ resident researchers; quantum information is one of 9 research areas
+Fields Institute,CA,institute,1,,University of Toronto,,,Math institute; thematic programs
+University of Waterloo,CA,university,1,,,,,
+University of Toronto,CA,university,1,,,,,
+McGill University,CA,university,2,,,,,
+Université de Montréal (CRM),CA,university,2,,,,,Centre de recherches mathématiques
+University of British Columbia (PIMS),CA,university,2,,,,,Pacific Institute for the Mathematical Sciences
+TRIUMF,CA,national_lab,3,,,,,Canada's particle accelerator centre; has a theory department
+Institute for Advanced Study,US,institute,2,,,,DeepMind AI for Math Initiative,Partner in Google DeepMind initiative; position alongside
+SLMath (Simons Laufer Mathematical Sciences Institute),US,institute,2,,,,,Berkeley
+IPAM,US,institute,2,,University of California Los Angeles,,,
+ICERM,US,institute,2,,Brown University,,,
+Kavli Institute for Theoretical Physics,US,institute,2,,University of California Santa Barbara,,,
+Simons Center for Geometry and Physics,US,institute,2,,Stony Brook University,,,
+Flatiron Institute,US,institute,2,,,,,
+Massachusetts Institute of Technology (IAIFI),US,university,1,,,,,IAIFI: NSF AI institute for AI and fundamental interactions; existing link via FirstPrinciples YouTube talks
+Harvard University,US,university,3,,,,,
+Princeton University,US,university,3,,,,,
+Stanford University,US,university,3,,,,,
+California Institute of Technology,US,university,3,,,,,
+University of California Berkeley,US,university,3,,,,DeepMind AI for Math Initiative (Simons Institute),Simons Institute for the Theory of Computing is a DeepMind partner
+Fermi National Accelerator Laboratory,US,national_lab,3,,,,,DOE; theory group
+SLAC National Accelerator Laboratory,US,national_lab,3,,,,,DOE; theory group
+Brookhaven National Laboratory,US,national_lab,3,,,,,DOE; theory group
+Los Alamos National Laboratory,US,national_lab,3,,,,,DOE; theoretical division
