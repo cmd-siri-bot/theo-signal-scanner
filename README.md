@@ -25,3 +25,9 @@ The workbook and a CSV of each tab are saved in `output/`. Responses are saved i
 | `python run_v0.py --as-of 2026-12-15 --hooks 1000` | The version used for the insights. Free with the saved cache, or about $7 without it |
 
 The `ai_workflow` tab comes from `data/ai_workflow_papers.csv`, a list of papers checked by reading their abstracts and comments. It only shows papers that are in the current run.
+
+The `national_labs` and `lab_leads` tabs are built only when all 25 institutions run. They use three files:
+
+- `data/labs.csv`: the 13 labs covered
+- `data/lab_ai_papers.csv`: lab papers checked by reading. A run prints any new theory paper that mentions AI and isn't listed
+- `data/doe_lab_awards.csv`: active awards from the US Energy Department. To refresh it, open the [award search](https://pamspublic.science.energy.gov/WebPAMSExternal/Interface/Awards/AwardSearchExternal.aspx), set Award Type to Laboratory Award, export to Excel, and run `python -m scanner.labs path/to/export.xlsx`. Themes already set are kept

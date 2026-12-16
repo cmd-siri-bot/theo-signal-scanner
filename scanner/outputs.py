@@ -1,4 +1,4 @@
-"""Build the five tabs, plus the hand-checked AI tab, and save them as one workbook plus a CSV each."""
+"""Build the five tabs, plus the hand-checked AI and lab tabs, and save them as one workbook plus a CSV each."""
 
 import csv
 import re
@@ -8,7 +8,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from scanner import config
+from scanner import config, labs
 from scanner.institutions import normalize
 from scanner.market_map import ALL_SUBFIELDS
 from scanner.scoring import CONFERENCE, choose_cards, choose_discovery, counts_for_score, read_ai_papers, total_row
@@ -55,7 +55,7 @@ def feed_rows(triggers: list, recent: list) -> list[dict]:
             "date": t["date"], "type": t["type"], "institution": t["institution"], "person": t["person"],
             "summary": t["summary"], "amount": t["amount"], "currency": t["currency"], "program": t["program"],
             "start_date": t["start_date"], "end_date": t["end_date"], "why_now_60_days": t["why_now"],
-            "ai_for_math": t["ai_for_math"], "counts_in_account_score": counts_for_score(t),
+            "ai_for_math": t["ai_for_math"], "counts_in_account_score": t["type"] != labs.AWARD_TYPE and counts_for_score(t),
             "co_investigators": t["co_investigators"], "source_url": t["source_url"],
             "notes": "; ".join(n for n in notes if n)})
     for p in recent:
@@ -266,6 +266,73 @@ def ai_workflow_rows(ranked: list, checked: list) -> list[dict]:
     return rows
 
 
+def lab_order(found: dict) -> list[dict]:
+    """Labs with the most AI-using papers first, then the most theory people. An order, not a score."""
+    return sorted(found["labs"], key=lambda s: (-len(s["ai_papers"]), -s["theory_people"]))
+
+
+def lab_rows(found: dict, accounts: list) -> list[dict]:
+    ranks = {a["institution"]: a["rank"] for a in accounts}
+    rows = []
+    for s in lab_order(found):
+        lab, count = s["lab"], Counter(a["theme"] for a in s["awards"])
+        notes = ["People are anyone who lists the lab on a paper, so visitors and joint appointments are included"]
+        if not lab["target_name"]:
+            notes.append("Not one of the 25 targets, so it has no account rank")
+        if not lab["doe_name"]:
+            notes.append("Not an Energy Department lab, so award fields are blank")
+        if not s["warm"]:
+            notes.append("No warm route found")
+        rows.append({
+            "lab": lab["lab"], "country": lab["country"], "on_target_list": bool(lab["target_name"]),
+            "account_rank": ranks.get(lab["target_name"]), "arxiv_papers": s["papers"],
+            "theory_papers": s["theory_papers"], "theory_people": s["theory_people"],
+            "theory_papers_in_main_scan_categories": s["read_by_main_scan"], "ai_papers": len(s["ai_papers"]),
+            "main_theory_fields": ", ".join(f"{name} ({n})" for name, n in s["top_fields"]),
+            "most_active_people": ", ".join(f"{display_name(name)} ({n})" for name, n in s["most_active"]),
+            **{f"awards_{theme}": count[theme] if lab["doe_name"] else None for theme in labs.THEMES},
+            "active_doe_awards": len(s["awards"]) if lab["doe_name"] else None,
+            "warm_route": "; ".join(f"{display_name(name)}: {route_text(p)}" for name, p in s["warm"].items()),
+            "source_url": AUTHOR_PAGE + lab["openalex_id"], "notes": "; ".join(notes)})
+    return rows
+
+
+def lab_lead_rows(found: dict) -> list[dict]:
+    """Named people at labs: authors of checked AI papers, then leaders of relevant awards."""
+    rows, meaning = [], {"ai": "Uses AI in the research", "disclosed": "Discloses AI use", "tests": "Tests AI models"}
+    for ident, item in found["checked"].items():
+        paper = found["papers"].get(ident)
+        if item["group"] == "other" or not paper:
+            continue
+        people = {}
+        for lab, authors in found["authors"].items():
+            for a in authors.get(ident, []):
+                people.setdefault(display_name(a["name"]), []).append(lab)
+        hook = found["hooks"].get(ident, {})
+        for name, places in people.items():
+            rows.append({
+                "kind": "Paper", "group": meaning[item["group"]], "name": name, "lab": "; ".join(places),
+                "title": paper["title"], "date": paper["submitted"], "field": paper["primary_category"],
+                "evidence": item["evidence"], "hook": hook.get("hook"), "theo_fit": hook.get("theo_fit"),
+                "needs_review": True, "source_url": paper["url"],
+                "notes": "The evidence is a direct quote from the arXiv listing"})
+    rows.sort(key=lambda r: (r["date"], r["title"]), reverse=True)
+    short = {s["lab"]["doe_name"]: s["lab"]["lab"] for s in found["labs"] if s["lab"]["doe_name"]}
+    for theme, label in labs.THEMES.items():
+        for a in sorted((a for a in found["awards"] if a["theme"] == theme),
+                        key=lambda a: a["latest_award_date"], reverse=True):
+            rows.append({
+                "kind": "Award", "group": label, "name": display_name(a["person"]),
+                "lab": next((v for k, v in short.items() if a["lab"].startswith(k)), a["lab"]),
+                "title": a["title"], "date": a["latest_award_date"], "field": a["program_office"],
+                "amount_usd": float(a["amount_to_date"]), "end_date": a["end_date"], "evidence": a["evidence"],
+                "needs_review": True, "source_url": labs.AWARD_SEARCH,
+                "notes": f"Award {a['award_number']}; search for that number at the source link. "
+                         "The date is the latest funding action and the amount is the total so far"
+                         + ("" if a["evidence"] or theme == "theory" else "; the source gives no abstract")})
+    return rows
+
+
 def clean(value):
     return CONTROL.sub("", value) if isinstance(value, str) else value
 
@@ -303,9 +370,9 @@ def write_tabs(tabs: dict, folder=config.OUTPUT_DIR) -> None:
     temp.replace(folder / "scanner_v0.xlsx")
 
 
-def build(targets, accounts, entries, funding, recent, ranked, routes) -> dict:
+def build(targets, accounts, entries, funding, recent, ranked, routes, lab_data=None) -> dict:
     places = {t["institution"]: f"{t['country']} {t['type'].replace('_', ' ')}" for t in targets}
-    feed = feed_rows(funding["triggers"], recent)
+    feed = feed_rows(funding["triggers"] + (lab_data["triggers"] if lab_data else []), recent)
     tabs = {"market_map": market_rows(accounts, entries)}
     target = next((t for t in targets if t["institution"] == PERIMETER), None)
     if target:
@@ -318,4 +385,7 @@ def build(targets, accounts, entries, funding, recent, ranked, routes) -> dict:
     tabs["people_cards"] = card_rows(cards)
     tabs["discovery_list"] = discovery_rows(choose_discovery(ranked, cards, places), places)
     tabs["ai_workflow"] = ai_workflow_rows(ranked, [p for p in read_ai_papers() if p["group"] != "other"])
+    if lab_data:
+        tabs["national_labs"] = lab_rows(lab_data, accounts)
+        tabs["lab_leads"] = lab_lead_rows(lab_data)
     return {name: (list(dict.fromkeys(c for r in rows for c in r)) or ["notes"], rows) for name, rows in tabs.items()}

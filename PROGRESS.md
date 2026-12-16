@@ -23,12 +23,15 @@ In progress. Plan approved, all 10 steps built and tested on the Mac. The hooks,
 - Step 8: scores and the five-tab workbook for the 3 pilot institutions (`scanner/scoring.py`, `scanner/outputs.py`). 
 - Step 9: the workbook for all 25 institutions, with at most 4 people cards per account. 102 offline tests pass. Siri has not reviewed it yet. Findings are in `PLAN.md`.
 - Step 10: `output/REPORT.html`, `output/WALKTHROUGH.md` and an `ai_workflow` tab. A fresh clone ran the pilot from an empty cache, and reproduced the full results from the saved cache. 106 offline tests pass.
+- National labs (`scanner/labs.py`): `national_labs` and `lab_leads` tabs, 9 lab awards in the trigger feed, and Part 3 of the report. 112 offline tests pass. Siri has not reviewed it yet. Findings are at the end of `PLAN.md`.
 
 ## Next
 1. Siri reads a sample of the hooks in `output/hooks_for_review.csv`
 2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
 3. Siri reviews `output/REPORT.html` and the workbook before the interview
-4. Run it on Cortana when Siri is back with it. It has never been run on Windows, and that isn't blocking anything
+4. Siri decides whether to add Lawrence Berkeley and Argonne to the target list
+5. Read hep-ph, hep-lat and nucl-th for universities too, so they compare fairly with labs. The cost hasn't been estimated, so agree it with Siri first
+6. Run it on Cortana when Siri is back with it. It has never been run on Windows, and that isn't blocking anything
 
 To set up a machine: `python -m venv .venv`, install `requirements.txt` with that environment's Python, and fill in `.env`.
 To run the scanner so far: `python run_v0.py --pilot`. It sends new papers to Claude at about $0.007 each: the latest 7 days by default, or N papers with `--hooks N`. To reuse the saved results, run `python run_v0.py --as-of 2026-12-15 --hooks 1000`, with `--pilot` for only 3 institutions.
@@ -54,3 +57,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-16 | Mac | Finished step 9: workbook for all 25 institutions |
 | 2026-12-16 | Mac | Finished step 10: insights, walkthrough and clean-clone runs |
 | 2026-12-16 | Mac | Three scoring fixes to match Theo, workbook rebuilt, one report document |
+| 2026-12-16 | Mac | Added national lab data: a year of theory papers, Energy Department awards and two new tabs |

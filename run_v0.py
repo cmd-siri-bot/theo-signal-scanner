@@ -4,7 +4,7 @@ import argparse
 import sys
 from datetime import date
 
-from scanner import config, fp_people, grants, hooks, institutions, market_map, outputs, papers, scoring
+from scanner import config, fp_people, grants, hooks, institutions, labs, market_map, outputs, papers, scoring
 from scanner.http_cache import BudgetExceeded, Client, FetchError
 
 
@@ -72,8 +72,17 @@ def run(client, targets_wanted: list | None, windows, hook_limit: int | None) ->
     people = scoring.gather_people(on_topic, rows)
     scoring.add_history(client, people, windows)
     ranked = scoring.score_people(people, accounts, coauthors, funding["triggers"], scoring.read_ai_papers())
+    lab_data = None
+    if targets_wanted is None:
+        lab_data = labs.run(client, windows, coauthors)
+        print("National labs, all theory and math categories:")
+        for s in outputs.lab_order(lab_data):
+            print(f"  {s['lab']['lab']}: {s['theory_people']} theory people, {s['theory_papers']} theory papers, "
+                  f"{len(s['ai_papers'])} using AI")
+        for paper in lab_data["unread"]:
+            print(f"  mentions AI but not read yet: {paper['url']} {paper['title']}")
     tabs = outputs.build(chosen, accounts, entries, funding, papers.only_at(recent["papers"], names), ranked,
-                         found_routes)
+                         found_routes, lab_data)
     outputs.write_tabs(tabs)
     print(f"Saved {config.OUTPUT_DIR / 'scanner_v0.xlsx'}: "
           + ", ".join(f"{name} {len(rows)}" for name, (_, rows) in tabs.items()))

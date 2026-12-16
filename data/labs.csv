@@ -1,0 +1,14 @@
+lab,country,openalex_id,target_name,doe_name
+Fermilab,US,I1314696892,Fermi National Accelerator Laboratory,Fermi National Accelerator Laboratory
+SLAC,US,I2801935854,SLAC National Accelerator Laboratory,SLAC National Accelerator Laboratory
+Brookhaven,US,I200870766,Brookhaven National Laboratory,Brookhaven National Laboratory
+Los Alamos,US,I1343871089,Los Alamos National Laboratory,Los Alamos National Laboratory
+TRIUMF,CA,I1304378839,TRIUMF,
+Argonne,US,I1282105669,,Argonne National Laboratory
+Oak Ridge,US,I1289243028,,Oak Ridge National Laboratory
+Lawrence Berkeley,US,I148283060,,Lawrence Berkeley National Laboratory
+Lawrence Livermore,US,I1282311441,,Lawrence Livermore National Laboratory
+Jefferson Lab,US,I29801172,,Thomas Jefferson National Accelerator Facility
+Sandia,US,I4210104735,,Sandia National Laboratories
+Pacific Northwest,US,I142606810,,Pacific Northwest National Laboratory
+Princeton Plasma Physics,US,I2799567181,,Princeton Plasma Physics Laboratory

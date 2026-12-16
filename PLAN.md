@@ -301,8 +301,19 @@ Both sets of weights in the brief add up to 100, so I'll keep them. My assumptio
 
 ## 7. Left for v1
 
-- Automated NSERC and DOE grants
+- Automated NSERC grants, and DOE grants to universities (lab awards were added on 2026-12-16, see below)
 - General relativity and quantum many-body subfields
 - Affiliations for papers OpenAlex hasn't processed
 - Weights tuned on real discovery conversations
 - A way to sync outputs between machines
+
+## National labs, added 2026-12-16
+
+Siri asked for proper lab data, because the report had one sentence on labs.
+
+- **Cause:** the brief's four arXiv categories leave out hep-ph, hep-lat and nucl-th, where most lab theorists publish. The main scan's categories cover 25 of 89 theory papers at SLAC and 4 of 37 at TRIUMF.
+- **Fix:** `scanner/labs.py` reads 12 months of theory and math papers from 13 labs. Five are on the target list. The other eight are for comparison and aren't accounts.
+- **Result:** 13 papers where AI was built, used or credited in the research. Fermilab has 5, Lawrence Berkeley 4 and Los Alamos 2. Some papers count for more than one lab.
+- **Funding:** 358 active lab awards from the Energy Department's public search. 25 are marked relevant: 9 for AI reasoning or scientific code, 3 for checking correctness and 13 for theory. The marks are in `data/doe_lab_awards.csv`.
+- **Not changed:** account scores, people cards and the discovery list. Universities haven't been read in the extra categories, so adding labs alone would be unfair.
+- **Decision for Siri:** add Lawrence Berkeley and Argonne to `data/targets.csv`?
