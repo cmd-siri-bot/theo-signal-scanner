@@ -71,7 +71,7 @@ def run(client, targets_wanted: list | None, windows, hook_limit: int | None) ->
     print(f"People: chosen from {len(on_topic)} papers; {len(pool) - len(on_topic)} applied papers left out")
     people = scoring.gather_people(on_topic, rows)
     scoring.add_history(client, people, windows)
-    ranked = scoring.score_people(people, accounts, coauthors, funding["triggers"])
+    ranked = scoring.score_people(people, accounts, coauthors, funding["triggers"], scoring.read_ai_papers())
     tabs = outputs.build(chosen, accounts, entries, funding, papers.only_at(recent["papers"], names), ranked,
                          found_routes)
     outputs.write_tabs(tabs)

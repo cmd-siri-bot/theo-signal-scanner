@@ -35,11 +35,12 @@ def paper(number, *people, category="hep-th", heavy=1, ai=False):
              "hook": "Shows.", "theo_fit": "verification", "theo_fit_reason": "r", "notes": ""})
 
 
-def ranked_people(items, accounts=({"institution": "A", "account_score": 50.0},), triggers=(), coauthors=None):
+def ranked_people(items, accounts=({"institution": "A", "account_score": 50.0},), triggers=(), coauthors=None, ai_group="ai"):
     people = scoring.gather_people([p for p, _ in items], [h for _, h in items])
     for person in people:
         person.update(role="likely PI", recent_works=2, works_count=40, first_year=2001)
-    return scoring.score_people(people, list(accounts), coauthors or {}, list(triggers))
+    return scoring.score_people(people, list(accounts), coauthors or {}, list(triggers), [
+        {"arxiv_id": p["arxiv_id"], "group": ai_group} for p, h in items if h["mentions_ai_or_formal"] and ai_group])
 
 
 class AccountTest(unittest.TestCase):
@@ -80,7 +81,7 @@ class PeopleTest(unittest.TestCase):
         person = ranked_people(items, coauthors={"I1": {"papers": [{"fp_person": "F", "date": "2025", "title": "", "url": ""}]}})[0]
         self.assertEqual(person["paper"]["arxiv_id"], "2612.00001")
         self.assertEqual(person["points"], {"account": 12.5, "subfield": 15, "heavy_calc": 15, "decision_role": 15,
-                                            "warm_route": 15, "mentions_ai": 10, "active_lately": 5})
+                                            "warm_route": 15, "uses_ai": 10, "active_lately": 5})
         self.assertEqual(person["person_score"], 87.5)
 
     def test_co_investigators_match_and_initials_are_ignored(self):
@@ -103,6 +104,25 @@ class PeopleTest(unittest.TestCase):
                                ("math-ph", True), ("gr-qc", True)):
             self.assertIs(scoring.on_topic({"arxiv_id": "1", "primary_category": category}), want, category)
         self.assertFalse(scoring.on_topic({"arxiv_id": "2610.12870", "primary_category": "math.AP"}))
+
+    def test_only_ai_that_did_part_of_the_work_earns_points(self):
+        items = [paper(1, ("I1", "Ann Bee", "A"), ai=True)]
+        for group, points in (("ai", 10), ("lean", 10), ("lean and ai", 10), ("other", 0), ("responds", 0), (None, 0)):
+            person = ranked_people(items, ai_group=group)[0]
+            self.assertEqual(person["points"]["uses_ai"], points, group)
+            self.assertEqual("nobody has checked" in outputs.person_notes(person), group is None)
+
+    def test_universities_have_room_to_expand(self):
+        funding = {"triggers": [], "coverage": {"A": "NSF"}}
+        for kind in ("university", "institute"):
+            account = scoring.score_accounts([target("A", kind=kind)], [entry("A", 30)], funding, [])[0]
+            self.assertEqual(account["points"]["room_to_expand"], 10)
+
+    def test_checked_papers_have_known_groups_and_evidence(self):
+        rows = scoring.read_ai_papers()
+        self.assertEqual(len(rows), len({r["arxiv_id"] for r in rows}))
+        self.assertLessEqual({r["group"] for r in rows}, {*scoring.AI_IN_WORK, "responds", "other"})
+        self.assertTrue(all(r["evidence"] for r in rows if r["group"] != "other"))
 
     def test_likely_role(self):
         for year, works, want in ((2016, 30, "likely PI"), (2016, 29, "unclear"), (2017, 99, "likely postdoc"),

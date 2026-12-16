@@ -41,7 +41,7 @@ ACCOUNT_WEIGHTS = {
     "ai_interest": 15,
     "warm_routes": 15,
     "location": 10,
-    "room_to_expand": 10,
+    "room_to_expand": 10,  # Theo can start with one lab, group or department and expand, so universities count
 }
 PERSON_WEIGHTS = {
     "account": 25,
@@ -49,11 +49,11 @@ PERSON_WEIGHTS = {
     "heavy_calc": 15,
     "decision_role": 15,
     "warm_route": 15,
-    "mentions_ai": 10,
+    "uses_ai": 10,  # AI or a proof assistant did part of the work, checked by reading the listing
     "active_lately": 5,
 }
 LOCATION_POINTS = {"CA": 10, "US": 5}
-CATEGORY_POINTS = {"quant-ph": 15, "hep-th": 15, "math-ph": 15, "math.CO": 10}
+CATEGORY_POINTS = {"quant-ph": 15, "hep-th": 15, "math-ph": 15, "math.CO": 15}
 ROLE_POINTS = {"likely PI": 15, "likely postdoc": 8, "unclear": 0}
 
 CARDS = 20

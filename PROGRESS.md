@@ -22,12 +22,12 @@ In progress. Plan approved, all 10 steps built and tested on the Mac. The hooks,
 
 - Step 8: scores and the five-tab workbook for the 3 pilot institutions (`scanner/scoring.py`, `scanner/outputs.py`). 
 - Step 9: the workbook for all 25 institutions, with at most 4 people cards per account. 102 offline tests pass. Siri has not reviewed it yet. Findings are in `PLAN.md`.
-- Step 10: `output/INSIGHTS.md`, `output/WALKTHROUGH.md` and an `ai_workflow` tab. A fresh clone ran the pilot from an empty cache, and reproduced the full results from the saved cache. 103 offline tests pass.
+- Step 10: `output/REPORT.html`, `output/WALKTHROUGH.md` and an `ai_workflow` tab. A fresh clone ran the pilot from an empty cache, and reproduced the full results from the saved cache. 106 offline tests pass.
 
 ## Next
 1. Siri reads a sample of the hooks in `output/hooks_for_review.csv`
 2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
-3. Siri reviews `output/INSIGHTS.md` and the workbook before the interview
+3. Siri reviews `output/REPORT.html` and the workbook before the interview
 4. Run it on Cortana when Siri is back with it. It has never been run on Windows, and that isn't blocking anything
 
 To set up a machine: `python -m venv .venv`, install `requirements.txt` with that environment's Python, and fill in `.env`.
@@ -53,3 +53,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-16 | Mac | Built step 8: scores and the pilot workbook |
 | 2026-12-16 | Mac | Finished step 9: workbook for all 25 institutions |
 | 2026-12-16 | Mac | Finished step 10: insights, walkthrough and clean-clone runs |
+| 2026-12-16 | Mac | Three scoring fixes to match Theo, workbook rebuilt, one report document |

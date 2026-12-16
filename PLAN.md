@@ -203,7 +203,7 @@ Run on 2026-12-16 with the 1,000 saved hook papers. It made no Claude calls.
 - **Combinatorics has the highest rate** (9 of 143, against 20 of 857 elsewhere; one-sided Fisher p = 0.015), but the brief scores it lowest. The comparison was made after seeing the data, so treat it as a hint.
 - **The AI score is too broad.** Of the 75 papers flagged as mentioning AI, 29 used AI or Lean in the work.
 - **Two accounts are missing.** UCLA and Brown hold about half of the $4.5M in AI-for-math awards, but are covered only through IPAM and ICERM.
-- `output/INSIGHTS.md` holds the insights to present, and `output/WALKTHROUGH.md` holds the method and limits. Neither syncs.
+- `output/REPORT.html` holds what was built and the insights to present, and `output/WALKTHROUGH.md` holds the method and limits. Neither syncs.
 
 ### Checked against Theo's own pages, 2026-12-16
 
@@ -217,6 +217,14 @@ Sources: firstprinciples.com/theo, /solutions/academic, /solutions/national-labs
 - **Group knowledge can't be seen in an abstract.** It leads Theo's academic pitch, so it needs another signal, such as group size or turnover.
 - **Lean is unclear.** The product page says it works now; the launch post says it is in development.
 - No scores were changed. A trial with combinatorics at 15 points, and AI points only for use in the work, replaced 10 of the 20 people cards.
+
+### Scoring changes, 2026-12-16 (approved by Siri)
+
+1. **Combinatorics gets 15 points,** up from 10.
+2. **A person gets AI points only if AI or a proof assistant did part of the work.** The check is in `data/ai_workflow_papers.csv`, which now lists all 75 flagged papers. A new paper that mentions AI earns nothing until someone adds it there, and its note says so.
+3. **Universities get the 10 points for room to expand.** Every account now has them, so they no longer separate accounts.
+
+Results: 17 of the 20 people cards used AI or Lean in the work, up from 10. Waterloo is now first (76.8), then McGill and Stanford, and Perimeter is 17th. Waterloo and McGill have no grant data, so the top of the ranking is still not a finding. These results replace the tables under step 9.
 
 ## 3. Files
 

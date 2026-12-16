@@ -11,7 +11,7 @@ from openpyxl.utils import get_column_letter
 from scanner import config
 from scanner.institutions import normalize
 from scanner.market_map import ALL_SUBFIELDS
-from scanner.scoring import CONFERENCE, choose_cards, choose_discovery, counts_for_score, total_row
+from scanner.scoring import CONFERENCE, choose_cards, choose_discovery, counts_for_score, read_ai_papers, total_row
 
 PERIMETER = "Perimeter Institute for Theoretical Physics"
 AUTHOR_PAGE = "https://openalex.org/"
@@ -92,8 +92,10 @@ def person_notes(person: dict) -> str:
         notes.append(f"Joined {len(person['author_ids'])} OpenAlex profiles with this name and institution")
     if len(person["institutions"]) > 1:
         notes.append("Also at " + "; ".join(sorted(person["institutions"] - {person["institution"]})))
-    if person["mentions_ai"] and not person["paper"]["mentions_ai_or_formal"]:
-        other = max((p for p in person["papers"] if p["mentions_ai_or_formal"]), key=lambda p: p["submitted"])
+    if person["ai_unchecked"]:
+        notes.append("A paper mentions AI but nobody has checked how it was used, so it earns no points yet")
+    if person["ai_papers"] and person["paper"] not in person["ai_papers"]:
+        other = max(person["ai_papers"], key=lambda p: p["submitted"])
         notes.append(f"AI points come from another paper: {other['title']} {other['url']}")
     if person["role"] == "unclear":
         notes.append("Role is unclear from publication history")
@@ -141,9 +143,9 @@ def reason(person: dict) -> str:
     stage = {"likely PI": "A likely group leader", "likely postdoc": "A likely postdoc"}.get(
         person["role"], "A researcher (career stage unclear)")
     title = person["paper"]["title"]
-    if person["mentions_ai"]:
-        title = next(p["title"] for p in person["papers"] if p["mentions_ai_or_formal"])
-        ask = "the paper mentions AI or formal proof, so ask what they trust these tools with and where they fail"
+    if person["ai_papers"]:
+        title = person["ai_papers"][0]["title"]
+        ask = "AI or a proof assistant did part of the work, so ask how they checked it and where the tools fail"
     elif (person["paper"]["heavy_calc"] or 0) >= 2:
         ask = "the paper involves substantial calculation, so ask how they check it today"
     elif person["paper"]["theo_fit"] == "literature_mapping":
@@ -315,6 +317,5 @@ def build(targets, accounts, entries, funding, recent, ranked, routes) -> dict:
     cards = choose_cards(ranked)
     tabs["people_cards"] = card_rows(cards)
     tabs["discovery_list"] = discovery_rows(choose_discovery(ranked, cards, places), places)
-    with (config.ROOT / "data" / "ai_workflow_papers.csv").open(encoding="utf-8", newline="") as file:
-        tabs["ai_workflow"] = ai_workflow_rows(ranked, list(csv.DictReader(file)))
+    tabs["ai_workflow"] = ai_workflow_rows(ranked, [p for p in read_ai_papers() if p["group"] != "other"])
     return {name: (list(dict.fromkeys(c for r in rows for c in r)) or ["notes"], rows) for name, rows in tabs.items()}
