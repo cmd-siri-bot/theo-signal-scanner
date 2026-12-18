@@ -24,8 +24,10 @@ In progress. Plan approved, all 10 steps built and tested on the Mac. The hooks,
 - Step 9: the workbook for all 25 institutions, with at most 4 people cards per account. 102 offline tests pass. Siri has not reviewed it yet. Findings are in `PLAN.md`.
 - Step 10: `output/REPORT.html`, `output/WALKTHROUGH.md` and an `ai_workflow` tab. A fresh clone ran the pilot from an empty cache, and reproduced the full results from the saved cache. 106 offline tests pass.
 - National labs (`scanner/labs.py`): `national_labs` and `lab_leads` tabs, 9 lab awards in the trigger feed, and Part 3 of the report. 112 offline tests pass. Siri has not reviewed it yet. Findings are at the end of `PLAN.md`.
+- Industry labs (`scanner/industry_boards.py`, `industry_jobs.py`, `industry_awards.py`, `industry_grants_ca.py`, `industry_merge.py`): 70 commercial labs from `data/industry_targets_v0.csv`. Job boards found for 18 of 70 (raw careers pages mostly don't show an ATS link). US awards counted for 48 of 70 and Canadian grants for 16. `industry_prospects` and `industry_top25` tabs added to the workbook; CSVs in `output/industry/`. Draft only: the award name matches in `matches.csv` and the `check` boards haven't been reviewed.
 
 ## Next
+0. Industry labs: review `output/industry/matches.csv` (copy decisions into `data/award_matches_reviewed.csv` with columns name, recipient, decision ok/no); find job boards for the other 52 labs (render the careers pages with Firecrawl, about 52 credits, or fill `data/boards_manual.csv`); try Workday on one lab; refine the theory-role keywords
 1. Siri reads a sample of the hooks in `output/hooks_for_review.csv`
 2. Siri fills in `data/nserc_manual.csv` for the top 5 Canadian accounts
 3. Siri reviews `output/REPORT.html` and the workbook before the interview
@@ -58,3 +60,4 @@ To run the tests: `python -m unittest discover -s tests -t .`
 | 2026-12-16 | Mac | Finished step 10: insights, walkthrough and clean-clone runs |
 | 2026-12-16 | Mac | Three scoring fixes to match Theo, workbook rebuilt, one report document |
 | 2026-12-16 | Mac | Added national lab data: a year of theory papers, Energy Department awards and two new tabs |
+| 2026-12-19 | Mac | Industry labs: job boards, US awards, Canadian grants, prospects and top 25 draft |

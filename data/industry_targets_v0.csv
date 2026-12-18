@@ -1,0 +1,71 @@
+name,segment,sector,country,type,score,theory_team,ai_papers,hiring_signal,money_signal,deployment_need
+IonQ,industry,Quantum computing,US,Startup / scale-up,92,74,6,4,"DoD SHIELD order, Jan 2026 (small)",
+IBM,industry,Quantum computing,US,Enterprise,75,198,17,3,Not checked,
+NVIDIA,industry,Quantum computing,US,Enterprise,75,198,56,6,Not checked,
+QuEra Computing,industry,Quantum computing,US,Startup / scale-up,72,62,3,4,None found,
+Lockheed Martin,industry,Aerospace and defense,US,Enterprise,71,120,7,4,Not checked,Yes
+Quantinuum,industry,Quantum computing,US,Startup / scale-up,67,91,5,1,None found,
+General Atomics,industry,Fusion and energy,US,Enterprise,65,238,10,1,Not checked,Yes
+Predictive Science,industry,Scientific software and industrial R&D,US,Startup / scale-up,61,45,4,0,"NASA SBIR Phase II, Oct 2026 ($1.3M) + more",
+Xanadu Quantum Technologies,industry,Quantum computing,CA,Startup / scale-up,57,39,1,1,Not checked,
+PsiQuantum,industry,Quantum computing,US,Startup / scale-up,56,28,3,0,"DoD photonics contract, $10.8M",
+Infleqtion,industry,Quantum computing,US,Startup / scale-up,53,23,1,0,"NASA $40.1M, DoD $1.0-2.0M, NIST clock 2026",
+Commonwealth Fusion Systems,industry,Fusion and energy,US,Startup / scale-up,49,79,3,0,None found,
+Rigetti Computing,industry,Quantum computing,US,Startup / scale-up,49,23,0,0,"DoD quantum network contract, $1.7M",
+Applied Materials,industry,Semiconductors and photonics,US,Enterprise,48,30,4,1,Not checked,
+Leidos,industry,Aerospace and defense,US,Enterprise,48,20,0,3,Not checked,Yes
+Booz Allen Hamilton,industry,Aerospace and defense,US,Enterprise,47,10,1,3,Not checked,Yes
+SandboxAQ,industry,Quantum computing,US,Startup / scale-up,47,9,2,1,Not checked,
+Western Digital,industry,Semiconductors and photonics,US,Enterprise,41,29,0,2,Not checked,
+Hewlett Packard Enterprise,industry,Semiconductors and photonics,US,Enterprise,40,25,0,2,Not checked,
+Wells Fargo,industry,Quantitative finance,US,Enterprise,36,31,9,0,Not checked,Yes
+Boeing,industry,Aerospace and defense,US,Enterprise,36,15,0,1,Not checked,Yes
+D-Wave Systems,industry,Quantum computing,CA,Startup / scale-up,35,13,2,0,Not checked,
+Q-CTRL,industry,Quantum computing,US,Startup / scale-up,35,0,0,5,Not checked,
+Vector Atomic,industry,Quantum computing,US,Startup / scale-up,35,0,0,3,Not checked,
+Quantum Computing Inc.,industry,Quantum computing,US,Startup / scale-up,35,0,0,3,Not checked,
+JPMorgan Chase,industry,Quantitative finance,US,Enterprise,34,52,1,0,Not checked,Yes
+NTT,industry,Semiconductors and photonics,US,Enterprise,34,33,4,0,Not checked,
+Thea Energy,industry,Fusion and energy,US,Startup / scale-up,34,22,0,0,None found,
+Type One Energy,industry,Fusion and energy,US,Startup / scale-up,34,13,1,0,Not checked,
+Northrop Grumman,industry,Aerospace and defense,US,Enterprise,33,38,2,0,Not checked,Yes
+TAE Technologies,industry,Fusion and energy,US,Startup / scale-up,33,20,0,0,None found,
+Phasecraft,industry,Quantum computing,US,Startup / scale-up,33,11,1,0,Not checked,
+Visa,industry,Quantitative finance,US,Enterprise,33,10,0,1,Not checked,Yes
+Raytheon,industry,Aerospace and defense,US,Enterprise,32,40,1,0,Not checked,Yes
+Pasteur Labs,industry,Scientific software and industrial R&D,US,Startup / scale-up,32,9,2,0,Not checked,
+Teledyne Technologies,industry,Semiconductors and photonics,US,Enterprise,32,8,0,1,Not checked,
+Synopsys,industry,Semiconductors and photonics,US,Enterprise,31,22,4,0,Not checked,
+Pacific Fusion,industry,Fusion and energy,US,Startup / scale-up,31,15,0,0,Not checked,
+Focused Energy,industry,Fusion and energy,US,Startup / scale-up,31,15,0,0,Not checked,
+BAE Systems,industry,Aerospace and defense,US,Enterprise,30,30,1,0,Not checked,Yes
+JHU Applied Physics Laboratory,industry,Aerospace and defense,US,Nonprofit lab (FFRDC/UARC),30,0,0,8,Not checked,Yes
+The Aerospace Corporation,industry,Aerospace and defense,US,Nonprofit lab (FFRDC/UARC),30,0,0,4,Not checked,Yes
+L3Harris Technologies,industry,Aerospace and defense,US,Enterprise,30,6,0,2,Not checked,Yes
+Intel,industry,Semiconductors and photonics,US,Enterprise,29,26,1,0,Not checked,
+Mitsubishi Electric Research Laboratories,industry,Scientific software and industrial R&D,US,Enterprise,29,19,3,0,Not checked,
+Prism Computational Sciences,industry,Fusion and energy,US,Startup / scale-up,29,11,0,0,Not checked,
+Mitre,industry,Aerospace and defense,US,Nonprofit lab (FFRDC/UARC),27,18,0,0,Not checked,Yes
+Keysight Technologies,industry,Semiconductors and photonics,US,Enterprise,27,17,2,0,Not checked,
+Photonic,industry,Quantum computing,CA,Startup / scale-up,27,9,0,0,Not checked,
+Atom Computing,industry,Quantum computing,US,Startup / scale-up,27,9,0,0,Not checked,
+Cisco Systems,industry,Semiconductors and photonics,US,Enterprise,26,29,0,0,Not checked,
+General Motors,industry,Scientific software and industrial R&D,US,Enterprise,26,14,3,0,Not checked,
+Fujitsu,industry,Scientific software and industrial R&D,US,Enterprise,26,13,3,0,Not checked,
+Marathon Fusion,industry,Fusion and energy,US,Startup / scale-up,25,0,0,1,Not checked,
+HRL Laboratories,industry,Semiconductors and photonics,US,Enterprise,23,21,0,0,Not checked,
+Advanced Micro Devices,industry,Semiconductors and photonics,US,Enterprise,23,19,0,0,Not checked,
+Schrodinger,industry,Scientific software and industrial R&D,US,Enterprise,23,9,3,0,Not checked,
+Nokia,industry,Semiconductors and photonics,US,Enterprise,22,18,0,0,Not checked,
+Corning,industry,Semiconductors and photonics,US,Enterprise,22,10,1,0,Not checked,
+Shell,industry,Fusion and energy,US,Enterprise,21,8,1,0,Not checked,
+Ansys,industry,Scientific software and industrial R&D,US,Enterprise,21,8,1,0,Not checked,
+Robert Bosch,industry,Scientific software and industrial R&D,US,Enterprise,21,8,1,0,Not checked,
+Veeco,industry,Semiconductors and photonics,US,Enterprise,20,1,0,1,Not checked,
+Analog Devices,industry,Semiconductors and photonics,US,Enterprise,18,10,0,0,Not checked,
+Qualcomm,industry,Semiconductors and photonics,US,Enterprise,18,10,0,0,Not checked,
+Oxford Instruments,industry,Semiconductors and photonics,US,Enterprise,17,9,0,0,Not checked,
+Wolfram Research,industry,Scientific software and industrial R&D,US,Enterprise,17,9,0,0,Not checked,
+Toyota Motor North America Research & Development,industry,Scientific software and industrial R&D,US,Enterprise,17,9,0,0,Not checked,
+Honeywell,industry,Aerospace and defense,US,Enterprise,17,8,0,0,Not checked,Yes
+KLA,industry,Semiconductors and photonics,US,Enterprise,15,0,0,1,Not checked,

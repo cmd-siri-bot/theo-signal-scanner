@@ -1,0 +1,6 @@
+name,search_text,note
+IBM,International Business Machines,USAspending lists IBM under its full legal name
+Mitre,MITRE,upper-case name in federal records
+Toyota Motor North America Research & Development,Toyota Motor North America,shortened to match
+KLA,KLA Corporation,shortened to avoid short-word noise
+Raytheon,Raytheon,RTX units also appear under Raytheon names; RTX Corp awards not searched
