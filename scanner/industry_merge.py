@@ -108,7 +108,7 @@ def _score(r: dict, recent_cut: str) -> float:
 def _trigger(r: dict, recent_cut: str) -> str:
     bits = []
     if (r["ca_latest"] or "") >= recent_cut:
-        bits.append(f"Canadian award {r['ca_latest']}: {r['ca_biggest']}")
+        bits.append(f"Canadian agreement started {r['ca_latest']}; largest in 5 years: {r['ca_biggest']}")
     if r["latest_us_award"] and r["latest_us_award"] >= recent_cut:
         bits.append(f"US award started {r['latest_us_award']}")
     if num(r["theory_roles_open"]):
